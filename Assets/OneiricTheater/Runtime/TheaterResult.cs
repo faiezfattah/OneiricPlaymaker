@@ -6,7 +6,7 @@ namespace Oneiric.Theater {
         }
         public readonly bool Success => code == TheaterResultCode.Success;
     }
-    public struct TheaterResult<T> where T : struct {
+    public struct TheaterResult<T> {
         public TheaterResultCode code { get; private set; }
         public T value { get; private set; }
         public TheaterResult(T value) {
