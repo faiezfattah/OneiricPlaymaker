@@ -480,6 +480,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1939394362}
   - component: {fileID: 1939394361}
+  - component: {fileID: 1939394363}
   m_Layer: 0
   m_Name: Scene
   m_TagString: Untagged
@@ -515,6 +516,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1939394363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939394360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acdf2dfe8e1e4ce61b0a9f7cd79a386e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  set: {fileID: 1549636014075637042, guid: 91e4165459416700ea0763b71d64760d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

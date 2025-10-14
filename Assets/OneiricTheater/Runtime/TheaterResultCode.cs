@@ -4,5 +4,6 @@ namespace Oneiric.Theater {
         StageNotFound,
         StageAlreadyLoaded,
         UnloadingUnloadedSet,
+        FixtureNotFound,
     }
 }
