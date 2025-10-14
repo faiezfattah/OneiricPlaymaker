@@ -6,12 +6,14 @@ namespace Oneiric.Signal {
     public static class Signal {
         public static Dictionary<Type, List<Delegate>> listeners = new Dictionary<Type, List<Delegate>>();
         public static Dictionary<Type, List<ISignalReceiver>> receivers = new Dictionary<Type, List<ISignalReceiver>>();
-        
+
         public static void Emit<T>(T signal) where T : ISignal {
             var type = typeof(T);
             if (listeners.TryGetValue(type, out var list)) {
                 foreach (var handler in list) {
-                    ((SignalHandler<T>)handler)(in signal);
+                    if (handler is SignalHandler<T> signalHandler) {
+                        signalHandler(in signal);
+                    }
                 }
             }
         }
