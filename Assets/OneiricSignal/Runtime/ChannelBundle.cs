@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 namespace Oneiric.Signal {
-    public struct ChannelBundle : IDisposable {
+    public class ChannelBundle : IDisposable {
         List<IDisposable> _subcription;
         bool _isDisposed;
         public ChannelBundle(int capacity = 5) {
