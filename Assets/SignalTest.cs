@@ -8,9 +8,11 @@ public struct TestSignal : ISignal {
 class SignalTest : MonoBehaviour, ISignalReceiver<TestSignal> {
     IDisposable channel;
     void Start() {
-        channel = Signal
-            .Listen<TestSignal>(OnSignal)
-            .Listen<TestSignal>(OnSignal);
+        // channel = Signal
+        //     .Listen<TestSignal>(OnSignal)
+        //     .Listen<TestSignal>(OnSignal);
+
+        channel = Signal.Listen(this);
     }
     [ContextMenu("Emit Signal")]
     void EmitSignal() {

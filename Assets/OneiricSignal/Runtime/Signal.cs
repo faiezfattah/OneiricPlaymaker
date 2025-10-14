@@ -5,6 +5,8 @@ using UnityEngine;
 namespace Oneiric.Signal {
     public static class Signal {
         public static Dictionary<Type, List<Delegate>> listeners = new Dictionary<Type, List<Delegate>>();
+        public static Dictionary<Type, List<ISignalReceiver>> receivers = new Dictionary<Type, List<ISignalReceiver>>();
+        
         public static void Emit<T>(T signal) where T : ISignal {
             var type = typeof(T);
             if (listeners.TryGetValue(type, out var list)) {
@@ -34,9 +36,17 @@ namespace Oneiric.Signal {
             }
         }
 
+        public static Channel<T> Listen<T>(ISignalReceiver<T> receiver) where T : ISignal {
+            return Listen<T>(receiver.OnSignal);
+        }
+        public static void Unlisten<T>(ISignalReceiver<T> receiver) where T : ISignal {
+            Unlisten<T>(receiver.OnSignal);
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void ClearListeners() {
             listeners.Clear();
+            receivers.Clear();
         }
     }
 }
