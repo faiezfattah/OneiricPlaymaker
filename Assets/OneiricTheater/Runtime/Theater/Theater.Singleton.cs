@@ -32,7 +32,7 @@ namespace Oneiric.Theater {
             else if (_instance != this) {
                 Destroy(gameObject);
             }
-            availableFixtures = GetComponentsInChildren<MonoBehaviour>(true).Where(x => x != this).ToList();
+            availableFixtures = GetComponentsInChildren<Fixture>(true).Where(x => x != this).ToList();
         }
     }
 }

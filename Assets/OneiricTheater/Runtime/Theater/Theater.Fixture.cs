@@ -1,27 +1,11 @@
+
 using System;
 using System.Collections.Generic;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Oneiric.Theater {
     public partial class Theater : MonoBehaviour {
-        internal static Stage CurrentStage = null;
-
-        internal async UniTask<TheaterResult<Stage>> LoadStageInternal(string key) {
-            if (CurrentStage != null && CurrentStage.key == key) {
-                return new TheaterResult<Stage>(TheaterResultCode.StageAlreadyLoaded);
-            }
-
-            await SceneManager.LoadSceneAsync(key, LoadSceneMode.Single);
-
-            var stage = new Stage(key);
-            CurrentStage = stage;
-
-            return new TheaterResult<Stage>(stage);
-        }
-
-        internal static List<MonoBehaviour> availableFixtures = new List<MonoBehaviour>();
+        internal static List<Fixture> availableFixtures = new List<Fixture>();
         internal TheaterResult SetFixturesInternal(params string[] keys) {
             foreach (var key in keys) {
                 var fixture = availableFixtures.Find(f => f.name == key);
@@ -37,6 +21,11 @@ namespace Oneiric.Theater {
             }
             return new TheaterResult(TheaterResultCode.Success);
         }
+        /// <summary>
+        /// Set a single fixture active, disable all others.
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
         internal TheaterResult SetFixtureInternal(string key) {
             var fixture = availableFixtures.Find(f => f.name == key);
             if (fixture == null) {
