@@ -1,4 +1,3 @@
-using System.Linq;
 using UnityEngine;
 
 namespace Oneiric.Theater {
@@ -31,8 +30,10 @@ namespace Oneiric.Theater {
             }
             else if (_instance != this) {
                 Destroy(gameObject);
+                return;
             }
-            availableFixtures = GetComponentsInChildren<Fixture>(true).Where(x => x != this).ToList();
+            SetupFixture();
+            SetupInterlude();
         }
     }
 }

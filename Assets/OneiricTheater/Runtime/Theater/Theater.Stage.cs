@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -13,7 +11,17 @@ namespace Oneiric.Theater {
                 return new TheaterResult<Stage>(TheaterResultCode.StageAlreadyLoaded);
             }
 
-            await SceneManager.LoadSceneAsync(key, LoadSceneMode.Single);
+
+            await GetInterlude().InterludeIn();
+
+            var task = SceneManager.LoadSceneAsync(key, LoadSceneMode.Single);
+
+            while (!task.isDone) {
+                GetInterlude().OnLoading(task.progress);
+                await UniTask.Yield();
+            }
+
+            await GetInterlude().InterludeOut();
 
             var stage = new Stage(key);
             CurrentStage = stage;

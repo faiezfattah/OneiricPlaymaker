@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Oneiric.Theater {
@@ -35,6 +36,9 @@ namespace Oneiric.Theater {
                 f.gameObject.SetActive(f == fixture);
             }
             return new TheaterResult(TheaterResultCode.Success);
+        }
+        internal void SetupFixture() {
+            availableFixtures = GetComponentsInChildren<Fixture>(true).ToList();
         }
     }
 }
