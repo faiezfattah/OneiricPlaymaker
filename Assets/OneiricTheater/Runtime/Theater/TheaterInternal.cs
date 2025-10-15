@@ -22,11 +22,11 @@ namespace Oneiric.Theater {
         }
 
         internal static List<MonoBehaviour> availableFixtures = new List<MonoBehaviour>();
-        internal UniTask<TheaterResult> SetFixturesInternal(params string[] keys) {
+        internal TheaterResult SetFixturesInternal(params string[] keys) {
             foreach (var key in keys) {
                 var fixture = availableFixtures.Find(f => f.name == key);
                 if (fixture == null) {
-                    return UniTask.FromResult(new TheaterResult(TheaterResultCode.FixtureNotFound));
+                    return new TheaterResult(TheaterResultCode.FixtureNotFound);
                 }
                 fixture.gameObject.SetActive(true);
             }
@@ -35,17 +35,17 @@ namespace Oneiric.Theater {
                     fixture.gameObject.SetActive(false);
                 }
             }
-            return UniTask.FromResult(new TheaterResult(TheaterResultCode.Success));
+            return new TheaterResult(TheaterResultCode.Success);
         }
-        internal UniTask<TheaterResult> SetFixtureInternal(string key) {
+        internal TheaterResult SetFixtureInternal(string key) {
             var fixture = availableFixtures.Find(f => f.name == key);
             if (fixture == null) {
-                return UniTask.FromResult(new TheaterResult(TheaterResultCode.FixtureNotFound));
+                return new TheaterResult(TheaterResultCode.FixtureNotFound);
             }
             foreach (var f in availableFixtures) {
                 f.gameObject.SetActive(f == fixture);
             }
-            return UniTask.FromResult(new TheaterResult(TheaterResultCode.Success));
+            return new TheaterResult(TheaterResultCode.Success);
         }
     }
 }

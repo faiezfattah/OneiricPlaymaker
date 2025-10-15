@@ -1,4 +1,4 @@
-using UnityEngine;
-
-public class LoadingFixture : MonoBehaviour {
+using Oneiric.Theater;
+public class LoadingFixture : Fixture {
+    
 }

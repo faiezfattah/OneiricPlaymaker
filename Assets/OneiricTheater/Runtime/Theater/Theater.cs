@@ -6,10 +6,10 @@ namespace Oneiric.Theater {
         public static UniTask<TheaterResult<Stage>> LoadStage(string key) {
             return Instance.LoadStageInternal(key);
         }
-        public static UniTask<TheaterResult> SetFixture(string key) {
+        public static TheaterResult SetFixture(string key) {
             return Instance.SetFixtureInternal(key);
         }
-        public static UniTask<TheaterResult> SetFixtures(params string[] keys) {
+        public static TheaterResult SetFixtures(params string[] keys) {
             return Instance.SetFixturesInternal(keys);
         }
 
