@@ -32,7 +32,6 @@ namespace Oneiric.Theater {
                 Destroy(gameObject);
                 return;
             }
-            SetupFixture();
             SetupInterlude();
         }
     }

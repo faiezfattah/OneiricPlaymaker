@@ -1,16 +1,13 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-#nullable enable
 
 namespace Oneiric.Theater {
     public partial class Theater : MonoBehaviour {
         [SerializeField] private Interlude fallbackInterlude;
+        #nullable enable
         private Interlude? _fallbackInterludeInstance;
         private Interlude? _definedInterludeInstance;
-
-        // we use method to make it easier to extend later
-        // the plan is to have 2 interlude: in and out
         internal Interlude GetInterlude() {
             if (_definedInterludeInstance != null) return _definedInterludeInstance;
             else if (_fallbackInterludeInstance != null) return _fallbackInterludeInstance;
