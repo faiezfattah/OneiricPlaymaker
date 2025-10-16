@@ -11,17 +11,19 @@ namespace Oneiric.Theater {
                 return new TheaterResult<Stage>(TheaterResultCode.StageAlreadyLoaded);
             }
 
-
-            await GetInterlude().InterludeIn();
+            await AnimateInInterlude();
 
             var task = SceneManager.LoadSceneAsync(key, LoadSceneMode.Single);
 
             while (!task.isDone) {
-                GetInterlude().OnLoading(task.progress);
+                OnLoadingInterlude(task.progress);
                 await UniTask.Yield();
             }
+            await UniTask.WaitForSeconds(3);
 
-            await GetInterlude().InterludeOut();
+            await AnimateOutInterlude();
+
+            UpdateInterludeAfterSceneChange();
 
             var stage = new Stage(key);
             CurrentStage = stage;
