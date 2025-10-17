@@ -1,20 +1,21 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Oneiric.Theater {
-    public partial class Theater : MonoBehaviour {
-        internal static Theater _instance;
-        internal static Theater Instance {
+    public partial class TheaterSingleton : MonoBehaviour {
+        internal static TheaterSingleton _instance;
+        internal static TheaterSingleton Instance {
             get {
                 if (_instance == null) {
-                    _instance = FindAnyObjectByType<Theater>();
+                    _instance = FindAnyObjectByType<TheaterSingleton>();
                     if (_instance == null) {
                         var obj = Resources.Load<GameObject>("OneiricTheater");
                         if (obj != null) {
-                            _instance = Instantiate(obj).GetComponent<Theater>();
+                            _instance = Instantiate(obj).GetComponent<TheaterSingleton>();
                         }
                         else {
                             GameObject go = new GameObject("[Auto] Oneiric Theater");
-                            _instance = go.AddComponent<Theater>();
+                            _instance = go.AddComponent<TheaterSingleton>();
 
                         }
                     }
@@ -32,6 +33,7 @@ namespace Oneiric.Theater {
                 Destroy(gameObject);
                 return;
             }
+            _currentRoot = new Stage(SceneManager.GetActiveScene().name);
             SetupInterlude();
         }
     }

@@ -4,31 +4,33 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace Oneiric.Theater {
-    public partial class Theater : MonoBehaviour {
+    public partial class TheaterSingleton : MonoBehaviour {
         internal List<Stage> _loadedAdditiveStage = new();
         internal Stack<Stage> _loadedStackedStage = new();
-        internal Stage _currentRoot = null;
+        internal Stage _currentRoot;
 
         internal async UniTask SwitchRootInternal(string key) {
             if (_currentRoot != null && _currentRoot.key == key) {
                 return;
             }
-            // todo: THIS IS PROBLEMATIC WE NEED TO UNLOAD IT 
-            _loadedStackedStage.Clear(); 
-            _loadedAdditiveStage.Clear();
+            await UnloadAllAdditiveStages();
+            await UnloadAllStackedStages();
 
             await AnimateInInterlude();
 
+            Debug.Log("[TheaterSingleton] Switching Root ");
             var task = SceneManager.LoadSceneAsync(key, LoadSceneMode.Single);
 
             while (!task.isDone) {
                 OnLoadingInterlude(task.progress);
                 await UniTask.Yield();
             }
-
+            SceneManager.SetActiveScene(SceneManager.GetSceneByName(key));
             await AnimateOutInterlude();
 
             UpdateInterludeAfterSceneChange();
+
+            Debug.Log("[TheaterSingleton] Switching Root Complete, loaded additive stages: " + _loadedAdditiveStage.Count);
 
             _currentRoot = new Stage(key);
             return;
@@ -62,6 +64,30 @@ namespace Oneiric.Theater {
             _loadedAdditiveStage.Remove(stage);
 
             return;
+        }
+        internal async UniTask UnloadAllAdditiveStages() {
+            foreach (var stage in _loadedAdditiveStage) {
+                await SceneManager.UnloadSceneAsync(stage.key);
+            }
+            _loadedAdditiveStage.Clear();
+        }
+        internal async UniTask UnloadAllStackedStages() {
+            while (_loadedStackedStage.Count > 0) {
+                var stage = _loadedStackedStage.Pop();
+                await SceneManager.UnloadSceneAsync(stage.key);
+            }
+        }
+        [ContextMenu("Debug Print Loaded Stages")]
+        private void DebugPrintLoadedStages() {
+            Debug.Log($"Current Root: {_currentRoot?.key ?? "null"}");
+            Debug.Log("Additive Stages:");
+            foreach (var stage in _loadedAdditiveStage) {
+                Debug.Log($"- {stage.key}");
+            }
+            Debug.Log("Stacked Stages:");
+            foreach (var stage in _loadedStackedStage) {
+                Debug.Log($"- {stage.key}");
+            }
         }
     }
 }

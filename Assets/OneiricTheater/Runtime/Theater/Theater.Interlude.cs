@@ -3,7 +3,7 @@ using UnityEngine;
 
 
 namespace Oneiric.Theater {
-    public partial class Theater : MonoBehaviour {
+    public partial class TheaterSingleton : MonoBehaviour {
         [SerializeField] private Interlude fallbackInterlude;
         #nullable enable
         private Interlude? _fallbackInterludeInstance;
