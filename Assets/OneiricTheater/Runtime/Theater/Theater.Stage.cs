@@ -5,19 +5,21 @@ using UnityEngine.SceneManagement;
 
 namespace Oneiric.Theater {
     public partial class Theater : MonoBehaviour {
-        internal List<Stage> _loadedStage = new();
+        internal List<Stage> _loadedAdditiveStage = new();
         internal Stack<Stage> _loadedStackedStage = new();
-        internal static Stage CurrentStage = null;
+        internal Stage _currentRoot = null;
 
-        internal async UniTaskVoid LoadStageInternal(string key) {
-            if (CurrentStage != null && CurrentStage.key == key) {
+        internal async UniTask SwitchRootInternal(string key) {
+            if (_currentRoot != null && _currentRoot.key == key) {
                 return;
             }
-            _loadedStage.Clear();
+            // todo: THIS IS PROBLEMATIC WE NEED TO UNLOAD IT 
+            _loadedStackedStage.Clear(); 
+            _loadedAdditiveStage.Clear();
 
             await AnimateInInterlude();
 
-            var task = StageOperation.Create(key);
+            var task = SceneManager.LoadSceneAsync(key, LoadSceneMode.Single);
 
             while (!task.isDone) {
                 OnLoadingInterlude(task.progress);
@@ -28,39 +30,38 @@ namespace Oneiric.Theater {
 
             UpdateInterludeAfterSceneChange();
 
-            CurrentStage = task.GetStage();
-            _loadedStage.Add(CurrentStage);
+            _currentRoot = new Stage(key);
+            return;
+        }
+        internal async UniTask LoadAdditiveStageInternal(string key) {
+            // check if already loaded
+            if (_loadedAdditiveStage.Exists(s => s.key == key)) {
+                return;
+            }
+            // check if already in stacked stages
+            foreach (var stage in _loadedStackedStage) {
+                if (stage.key == key) {
+                    return;
+                }
+            }
+
+            await SceneManager.LoadSceneAsync(key, LoadSceneMode.Additive);
+
+            _loadedAdditiveStage.Add(new Stage(key));
 
             return;
         }
-
-        internal async UniTaskVoid LoadMultiScenesInternal(params string[] sceneNames) {
-            var task = MultiStageOperation.Create(sceneNames);
-            _loadedStage.Clear();
-
-            await AnimateInInterlude();
-
-            while (!task.isDone) {
-                OnLoadingInterlude(task.progress);
-                await UniTask.Yield();
-            }
-            _loadedStage.AddRange(task.GetStages());
-
-            await AnimateOutInterlude();
-            UpdateInterludeAfterSceneChange();
-        }
-        internal async UniTaskVoid UnloadScene(string sceneName) {
-            if (Instance._loadedStage.Count == 1) {
-                Debug.LogWarning("Cannot unload the last loaded stage.");
+        internal async UniTask UnloadAdditiveStageInternal(string key) {
+            var stage = _loadedAdditiveStage.Find(s => s.key == key);
+            if (stage == null) {
                 return;
             }
-            
-            var task = SceneManager.UnloadSceneAsync(sceneName);
-            await task;
-            var stage = _loadedStage.Find(x => x.key == sceneName);
-            if (stage != null) {
-                _loadedStage.Remove(stage);
-            }
+
+            await SceneManager.UnloadSceneAsync(key);
+
+            _loadedAdditiveStage.Remove(stage);
+
+            return;
         }
     }
 }

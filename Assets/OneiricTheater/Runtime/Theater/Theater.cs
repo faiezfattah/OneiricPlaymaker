@@ -1,44 +1,39 @@
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Oneiric.Theater {
     public partial class Theater : MonoBehaviour {
-        public static void LoadStage(string key) {
-            Instance.LoadStageInternal(key).Forget();
-        }
-        public static void LoadStage(int buildIndex) {
-            throw new System.NotImplementedException();
-        }
-        public static UniTaskVoid LoadStageAsync(string key) {
-            return Instance.LoadStageInternal(key);
-        }
-        public static UniTaskVoid LoadStageAsync(int buildIndex) {
-            throw new System.NotImplementedException();
-        }
+        #region multi stage API
+        public static Stage[] LoadedAdditiveStages => Instance._loadedAdditiveStage.ToArray();
+        public static void LoadAdditiveStage(string key) => Instance.LoadAdditiveStageInternal(key).Forget();
+        public static void UnloadAdditiveStage(string key) => Instance.UnloadAdditiveStageInternal(key).Forget();
+        public static UniTask LoadAdditiveStageAsync(string key) => Instance.LoadAdditiveStageInternal(key);
+        public static UniTask UnloadAdditiveStageAsync(string key) => Instance.UnloadAdditiveStageInternal(key);
+        #endregion
+        #region single or root scene API
+        public static Stage CurrentRoot => Instance._currentRoot;
+        /// <summary>
+        /// Removed all other loaded stages and switch the root stage to the specified scene.
+        /// </summary>
+        /// <param name="key">the scene key parameter</param>
+        public static void SwitchRoot(string key) => Instance.SwitchRootInternal(key).Forget();
+        public static UniTask SwitchRootAsync(string key) => Instance.SwitchRootInternal(key);
+        
+        #endregion
 
-        public static UniTaskVoid UnloadStageAsync(string sceneName) {
-            return Instance.UnloadScene(sceneName);
-        }
-        public static void UnloadStage(string sceneName) {
-            Instance.UnloadScene(sceneName).Forget();
-        }
+        // implement later
 
-        public static UniTaskVoid LoadStagesAsync(params string[] sceneNames) {
-            return Instance.LoadMultiScenesInternal(sceneNames);
-        }
-        public static void LoadStages(params string[] sceneNames) {
-            Instance.LoadMultiScenesInternal(sceneNames).Forget();
-        }
-
-        public static UniTaskVoid AddStageStack(string sceneName) {
-            throw new System.NotImplementedException();
-        }
-        public static UniTaskVoid RemoveStageStack() {
-            throw new System.NotImplementedException();
-        }
-        public static UniTaskVoid PopStageStack() {
-            throw new System.NotImplementedException();
-        }
-
+        //     public static class StackedStages {
+        //         public static void PushStage(string key) {
+        //         }
+        //         public static void PopStage() {
+        //         }
+        //         public static void RemoveStage(string key) {
+        //         }
+        //         public static void ClearStages() {
+        //         }
+        //     }
+        // }
     }
 }

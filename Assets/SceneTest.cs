@@ -7,10 +7,10 @@ public class SceneTest : MonoBehaviour {
 
     [ContextMenu("Load Scene")]
     void LoadScene() {
-        Theater.LoadStage(key);
-        // if (!result.Success) {
-        //     Debug.LogError($"Failed to load stage: {result.code}");
-        //     return;
-        // }
+        Theater.SwitchRoot(key);
+    }
+    void ApiTest_DoNotRun() {
+        Theater.LoadAdditiveStage(key);
+        Theater.SwitchRoot(key);
     }
 }
