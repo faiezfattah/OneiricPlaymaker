@@ -66,9 +66,12 @@ namespace Oneiric.Theater {
             return;
         }
         internal async UniTask UnloadAllAdditiveStages() {
+            var unloadTasks = new List<UniTask>();
             foreach (var stage in _loadedAdditiveStage) {
-                await SceneManager.UnloadSceneAsync(stage.key);
+                unloadTasks.Add(SceneManager.UnloadSceneAsync(stage.key).ToUniTask());
             }
+            await UniTask.WhenAll(unloadTasks);
+
             _loadedAdditiveStage.Clear();
         }
         internal async UniTask UnloadAllStackedStages() {
