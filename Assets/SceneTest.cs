@@ -9,6 +9,15 @@ public class SceneTest : MonoBehaviour {
     void LoadScene() {
         Theater.SwitchRoot(key);
     }
+    [ContextMenu("Load Theater")]
+    void LoadTheater() {
+        TheaterScope.Create()
+            .ChangeRootStageTo("Scene1")
+            .AddAdditiveStage("Scene2")
+            .AddAdditiveStage("Scene3")
+            .Execute()
+            .Forget();
+    }
     void ApiTest_DoNotRun() {
         Theater.LoadAdditiveStage(key);
         Theater.SwitchRoot(key);
