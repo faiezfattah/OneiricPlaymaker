@@ -4,14 +4,20 @@ using UnityEditor;
 #endif
 using UnityEngine;
 
+#nullable enable
 
 namespace Oneiric.Theater {
-    public partial class TheaterSingleton : MonoBehaviour {
-        [SerializeField] private Interlude fallbackInterlude;
-        private Interlude _fallbackInterludeInstance;
-        #nullable enable
-        private Interlude? _sceneDefinedInterludeInstance;
-        private Interlude? _functionOverrideInterludeInstance;
+    public class InterludeManager {
+        Transform parent;
+        Interlude _fallbackInterludeInstance;
+        Interlude? _sceneDefinedInterludeInstance;
+        Interlude? _functionOverrideInterludeInstance;
+        public InterludeManager(Interlude fallbackInterlude, Transform parent) {
+            _fallbackInterludeInstance = fallbackInterlude;
+            this.parent = parent;
+            SetupInterlude();
+        }
+        
         
         internal Interlude GetInterlude() {
             if (_functionOverrideInterludeInstance != null) return _functionOverrideInterludeInstance;
@@ -35,27 +41,29 @@ namespace Oneiric.Theater {
         }
 
         internal void SetupInterlude() {
-            if (fallbackInterlude == null)
-                throw new System.ArgumentNullException(nameof(fallbackInterlude), "Fallback interlude prefab is not assigned on Theater.");
+            if (_fallbackInterludeInstance == null)
+                throw new System.ArgumentNullException(nameof(_fallbackInterludeInstance), "Fallback interlude prefab is not assigned on Theater.");
 
             if (_fallbackInterludeInstance != null) return;
 
-            _fallbackInterludeInstance = Instantiate(fallbackInterlude, transform);
+            if (Object.Instantiate(_fallbackInterludeInstance, parent) is Interlude instance) {
+                _fallbackInterludeInstance = instance;
+            }
             SetupInterludeIfNeeded();
         }
 
         internal void SetupInterludeIfNeeded() {
             if (_functionOverrideInterludeInstance != null) {
-                Destroy(_functionOverrideInterludeInstance.gameObject);
+                Object.Destroy(_functionOverrideInterludeInstance.gameObject);
                 _functionOverrideInterludeInstance = null;
             }
 
             if (_sceneDefinedInterludeInstance != null) {
-                Destroy(_sceneDefinedInterludeInstance.gameObject);
+                Object.Destroy(_sceneDefinedInterludeInstance.gameObject);
                 _sceneDefinedInterludeInstance = null;
             }
 
-            var interludes = FindObjectsByType<Interlude>(FindObjectsSortMode.None);
+            var interludes = Object.FindObjectsByType<Interlude>(FindObjectsSortMode.None);
             if (interludes == null) {
                 return;
             }
@@ -64,14 +72,14 @@ namespace Oneiric.Theater {
                 if (interlude == null || interlude == _fallbackInterludeInstance) continue;
 
                 _sceneDefinedInterludeInstance = interlude;
-                _sceneDefinedInterludeInstance.transform.SetParent(transform);
+                _sceneDefinedInterludeInstance.transform.SetParent(parent);
                 break;
             }
         }
         public void SetInterlude(Interlude interlude) {
             Debug.Log("[TheaterSingleton] SetInterlude called: " + interlude.gameObject.name);
             if (_functionOverrideInterludeInstance != null && _functionOverrideInterludeInstance != interlude) {
-                Destroy(_functionOverrideInterludeInstance.gameObject);
+                Object.Destroy(_functionOverrideInterludeInstance.gameObject);
             }
 
             var isPrefabAsset = !interlude.gameObject.scene.IsValid();
@@ -79,11 +87,11 @@ namespace Oneiric.Theater {
             isPrefabAsset |= PrefabUtility.IsPartOfPrefabAsset(interlude);
 #endif
             if (isPrefabAsset) {
-                _functionOverrideInterludeInstance = Instantiate(interlude, transform);
+                _functionOverrideInterludeInstance = Object.Instantiate(interlude, parent);
             }
             else {
                 _functionOverrideInterludeInstance = interlude;
-                _functionOverrideInterludeInstance.transform.SetParent(transform);
+                _functionOverrideInterludeInstance.transform.SetParent(parent);
             }
         }
 

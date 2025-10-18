@@ -1,39 +1,49 @@
-using System.Collections.Generic;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Oneiric.Theater {
     public partial class TheaterSingleton : MonoBehaviour {
-        // #region multi stage API
-        // public static Stage[] LoadedAdditiveStages => Instance._loadedAdditiveStage.ToArray();
-        // public static void LoadAdditiveStage(string key) => Instance.LoadAdditiveStageInternal(key).Forget();
-        // public static void UnloadAdditiveStage(string key) => Instance.UnloadAdditiveStageInternal(key).Forget();
-        // public static UniTask LoadAdditiveStageAsync(string key) => Instance.LoadAdditiveStageInternal(key);
-        // public static UniTask UnloadAdditiveStageAsync(string key) => Instance.UnloadAdditiveStageInternal(key);
-        // #endregion
-        // #region single or root scene API
-        // public static Stage CurrentRoot => Instance._currentRoot;
-        // /// <summary>
-        // /// Removed all other loaded stages and switch the root stage to the specified scene.
-        // /// </summary>
-        // /// <param name="key">the scene key parameter</param>
-        // public static void SwitchRoot(string key) => Instance.SwitchRootInternal(key).Forget();
-        // public static UniTask SwitchRootAsync(string key) => Instance.SwitchRootInternal(key);
+        [SerializeField] Interlude fallbackInterludeInstance;
+        internal InterludeManager interludeManager;
         
-        // #endregion
+        internal void Awake() {
+            interludeManager = new InterludeManager(fallbackInterludeInstance, transform);
+            SetupSingleton();
 
-        // // implement later
+            _currentRoot = new Stage(SceneManager.GetActiveScene().name);
+        }
 
-        // //     public static class StackedStages {
-        // //         public static void PushStage(string key) {
-        // //         }
-        // //         public static void PopStage() {
-        // //         }
-        // //         public static void RemoveStage(string key) {
-        // //         }
-        // //         public static void ClearStages() {
-        // //         }
-        // //     }
-        // // }
+        #region Singleton
+        internal static TheaterSingleton _instance;
+        internal static TheaterSingleton Instance {
+            get {
+                if (_instance == null) {
+                    _instance = FindAnyObjectByType<TheaterSingleton>();
+                    if (_instance == null) {
+                        var obj = Resources.Load<GameObject>("OneiricTheater");
+                        if (obj != null) {
+                            _instance = Instantiate(obj).GetComponent<TheaterSingleton>();
+                        }
+                        else {
+                            GameObject go = new GameObject("[Auto] Oneiric Theater");
+                            _instance = go.AddComponent<TheaterSingleton>();
+
+                        }
+                    }
+                }
+                return _instance;
+            }
+        }
+        internal void SetupSingleton() {
+            if (_instance == null) {
+                _instance = this;
+                DontDestroyOnLoad(gameObject);
+            }
+            else if (_instance != this) {
+                Destroy(gameObject);
+                return;
+            }
+        }
+        #endregion
     }
 }

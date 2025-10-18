@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3944949857208382806}
-  - component: {fileID: 2255381218760087940}
+  - component: {fileID: 3802795474150828778}
   m_Layer: 0
   m_Name: OneiricTheater
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2255381218760087940
+--- !u!114 &3802795474150828778
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,7 +41,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7670490905148833135}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26fd53db5da489c828de67d2aea87041, type: 3}
+  m_Script: {fileID: 11500000, guid: 8cee8e3a1c7fe549d863e585a7340e97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fallbackInterlude: {fileID: 1299129998153944406, guid: 772518ec8f58eba9eae4715a44c872b4, type: 3}
+  fallbackInterludeInstance: {fileID: 1299129998153944406, guid: 772518ec8f58eba9eae4715a44c872b4, type: 3}
