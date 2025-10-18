@@ -17,8 +17,12 @@ namespace Oneiric.Theater {
         /// Removed all other loaded stages and switch the root stage to the specified scene.
         /// </summary>
         /// <param name="key">the scene key parameter</param>
-        public static void SwitchRoot(string key) => TheaterSingleton.Instance.SwitchRootInternal(key).Forget();
+        public static TheaterSingleton SwitchRoot(string key) {
+            TheaterSingleton.Instance.SwitchRootInternal(key).Forget();
+            return TheaterSingleton.Instance;
+        }
         public static UniTask SwitchRootAsync(string key) => TheaterSingleton.Instance.SwitchRootInternal(key);
+        public static Interlude ExecutingInterlude => TheaterSingleton.Instance.GetInterlude();
         #endregion
     }
 }

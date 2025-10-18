@@ -56,5 +56,32 @@ public class RootStageTests {
         Assert.IsNotNull(Theater.CurrentRoot);
         Assert.AreEqual(0, Theater.LoadedAdditiveStages.Length);
     }
+    [UnityTest]
+    public IEnumerator SwitchingRoot_RaisesInterludeEvents() {
+        // arrange
+        var mockInterlude = new GameObject("InterludeTesting").AddComponent<InterludeExample>();
+
+        var interludes = GameObject.FindObjectsByType<Interlude>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        Assert.AreEqual(2, interludes.Length, "Expected 2 interludes in the scene (one default one + our mock)");
+
+        yield return Theater.SwitchRootAsync(Utils.sceneKey2).ToCoroutine();
+        yield return null;
+
+        var interludesAfterSwitch = GameObject.FindObjectsByType<Interlude>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        Assert.AreEqual(1, interludesAfterSwitch.Length, "Expected mock interlude to be destroyed");
+
+    }
+    [UnityTest]
+    public IEnumerator SwitchingRootWithInterlude_RaisesInterludeEvents() {
+        var mockInterlude = new GameObject("InterludeTesting").AddComponent<InterludeExample>();
+
+        Theater.SwitchRoot(Utils.sceneKey3)
+               .WithInterlude(mockInterlude);
+        yield return null;
+
+        Assert.AreEqual(mockInterlude, Theater.ExecutingInterlude);
+
+        yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey3);
+    }
 }
 
