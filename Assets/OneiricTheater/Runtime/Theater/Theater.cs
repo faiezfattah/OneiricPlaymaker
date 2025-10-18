@@ -5,9 +5,13 @@ namespace Oneiric.Theater {
         #region multi stage API
         public static Stage[] LoadedAdditiveStages => TheaterSingleton.Instance._loadedAdditiveStage.ToArray();
         public static void LoadAdditiveStage(string key) => TheaterSingleton.Instance.LoadAdditiveStageInternal(key).Forget();
+        public static void LoadAdditiveStage(params string[] keys) => TheaterSingleton.Instance.LoadAdditiveStageInternal(keys).Forget();
         public static void UnloadAdditiveStage(string key) => TheaterSingleton.Instance.UnloadAdditiveStageInternal(key).Forget();
+        public static void UnloadAdditiveStage(params string[] keys) => TheaterSingleton.Instance.UnloadAdditiveStageInternal(keys).Forget();
         public static UniTask LoadAdditiveStageAsync(string key) => TheaterSingleton.Instance.LoadAdditiveStageInternal(key);
+        public static UniTask LoadAdditiveStageAsync(params string[] keys) => TheaterSingleton.Instance.LoadAdditiveStageInternal(keys);
         public static UniTask UnloadAdditiveStageAsync(string key) => TheaterSingleton.Instance.UnloadAdditiveStageInternal(key);
+        public static UniTask UnloadAdditiveStageAsync(params string[] keys) => TheaterSingleton.Instance.UnloadAdditiveStageInternal(keys);
         public static UniTask UnloadAllAdditiveStages() => TheaterSingleton.Instance.UnloadAllAdditiveStages();
         #endregion
 

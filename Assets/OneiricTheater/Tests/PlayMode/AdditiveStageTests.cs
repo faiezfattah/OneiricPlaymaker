@@ -39,11 +39,20 @@ public class AdditiveStageTests {
     [UnityTest]
     public IEnumerator LoadMultipleAdditiveStages_WorksCorrectly() {
 
-        yield return Theater.LoadAdditiveStageAsync(Utils.sceneKey2).ToCoroutine();
-        yield return Theater.LoadAdditiveStageAsync(Utils.sceneKey3).ToCoroutine();
-        yield return Theater.LoadAdditiveStageAsync(Utils.sceneKey4).ToCoroutine();
-        yield return Theater.LoadAdditiveStageAsync(Utils.sceneKey5).ToCoroutine();
+        yield return Theater.LoadAdditiveStageAsync(Utils.sceneKey2, Utils.sceneKey3, Utils.sceneKey4, Utils.sceneKey5).ToCoroutine();
 
         Assert.AreEqual(4, Theater.LoadedAdditiveStages.Length);
+    }
+    [UnityTest]
+    public IEnumerator UnloadMultipleAdditiveStages_WorksCorrectly() {
+        yield return Theater.LoadAdditiveStageAsync(Utils.sceneKey2, Utils.sceneKey3, Utils.sceneKey4, Utils.sceneKey5).ToCoroutine();
+
+        yield return null;
+
+        yield return Theater.UnloadAdditiveStageAsync(Utils.sceneKey2, Utils.sceneKey4).ToCoroutine();
+
+        Assert.AreEqual(2, Theater.LoadedAdditiveStages.Length);
+        Assert.AreEqual(Utils.sceneKey3, Theater.LoadedAdditiveStages[0].key);
+        Assert.AreEqual(Utils.sceneKey5, Theater.LoadedAdditiveStages[1].key);
     }
 }

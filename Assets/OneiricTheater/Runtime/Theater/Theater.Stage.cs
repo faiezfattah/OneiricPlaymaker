@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -53,6 +54,25 @@ namespace Oneiric.Theater {
 
             return;
         }
+        internal async UniTask LoadAdditiveStageInternal(params string[] keys) {
+            var loadTasks = new List<UniTask>();
+            foreach (var key in keys) {
+                // check if already loaded
+                if (_loadedAdditiveStage.Exists(s => s.key == key)) {
+                    Debug.Log($"[TheaterSingleton] Stage with key {key} is already loaded as additive stage. Skipping additive load.");
+                    continue;
+                }
+                if (_loadedStackedStage.Any(stage => stage.key == key)) {
+                    Debug.LogWarning($"[TheaterSingleton] Stage with key {key} is already loaded as stacked stage. Skipping additive load.");
+                    continue;
+                }
+
+                loadTasks.Add(SceneManager.LoadSceneAsync(key, LoadSceneMode.Additive).ToUniTask().ContinueWith(() => {
+                    _loadedAdditiveStage.Add(new Stage(key));
+                }));
+            }
+            await UniTask.WhenAll(loadTasks);
+        }
         internal async UniTask UnloadAdditiveStageInternal(string key) {
             var stage = _loadedAdditiveStage.Find(s => s.key == key);
             if (stage == null) {
@@ -64,6 +84,20 @@ namespace Oneiric.Theater {
             _loadedAdditiveStage.Remove(stage);
 
             return;
+        }
+        internal async UniTask UnloadAdditiveStageInternal(params string[] keys) {
+            var unloadTasks = new List<UniTask>();
+            foreach (var key in keys) {
+                var stage = _loadedAdditiveStage.Find(s => s.key == key);
+                if (stage == null) {
+                    continue;
+                }
+
+                unloadTasks.Add(SceneManager.UnloadSceneAsync(key).ToUniTask().ContinueWith(() => {
+                    _loadedAdditiveStage.Remove(stage);
+                }));
+            }
+            await UniTask.WhenAll(unloadTasks);
         }
         internal async UniTask UnloadAllAdditiveStages() {
             var unloadTasks = new List<UniTask>();
