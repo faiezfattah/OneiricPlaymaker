@@ -1,5 +1,7 @@
 using Cysharp.Threading.Tasks;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 
@@ -10,7 +12,7 @@ namespace Oneiric.Theater {
         #nullable enable
         private Interlude? _sceneDefinedInterludeInstance;
         private Interlude? _functionOverrideInterludeInstance;
-        #nullable enable
+        
         internal Interlude GetInterlude() {
             if (_functionOverrideInterludeInstance != null) return _functionOverrideInterludeInstance;
             else if (_sceneDefinedInterludeInstance != null) return _sceneDefinedInterludeInstance;
@@ -28,7 +30,10 @@ namespace Oneiric.Theater {
         internal async UniTask AnimateOutInterlude() {
             var instance = GetInterlude();
             await instance.InterludeOut();
+            
+            SetupInterludeIfNeeded();
         }
+
         internal void SetupInterlude() {
             if (fallbackInterlude == null)
                 throw new System.ArgumentNullException(nameof(fallbackInterlude), "Fallback interlude prefab is not assigned on Theater.");
@@ -38,6 +43,7 @@ namespace Oneiric.Theater {
             _fallbackInterludeInstance = Instantiate(fallbackInterlude, transform);
             SetupInterludeIfNeeded();
         }
+
         internal void SetupInterludeIfNeeded() {
             if (_functionOverrideInterludeInstance != null) {
                 Destroy(_functionOverrideInterludeInstance.gameObject);
@@ -49,32 +55,37 @@ namespace Oneiric.Theater {
                 _sceneDefinedInterludeInstance = null;
             }
 
-
             var interludes = FindObjectsByType<Interlude>(FindObjectsSortMode.None);
-            if (interludes == null) return;
+            if (interludes == null) {
+                return;
+            }
 
             foreach (var interlude in interludes) {
-                if (interlude == _fallbackInterludeInstance) continue;
+                if (interlude == null || interlude == _fallbackInterludeInstance) continue;
+
                 _sceneDefinedInterludeInstance = interlude;
                 _sceneDefinedInterludeInstance.transform.SetParent(transform);
                 break;
             }
         }
-        public TheaterSingleton WithInterlude(Interlude interlude) {
-            if (_functionOverrideInterludeInstance != null) {
+        public void SetInterlude(Interlude interlude) {
+            Debug.Log("[TheaterSingleton] SetInterlude called: " + interlude.gameObject.name);
+            if (_functionOverrideInterludeInstance != null && _functionOverrideInterludeInstance != interlude) {
                 Destroy(_functionOverrideInterludeInstance.gameObject);
             }
-            if (PrefabUtility.IsPartOfPrefabAsset(interlude)) {
+
+            var isPrefabAsset = !interlude.gameObject.scene.IsValid();
+#if UNITY_EDITOR
+            isPrefabAsset |= PrefabUtility.IsPartOfPrefabAsset(interlude);
+#endif
+            if (isPrefabAsset) {
                 _functionOverrideInterludeInstance = Instantiate(interlude, transform);
             }
             else {
                 _functionOverrideInterludeInstance = interlude;
                 _functionOverrideInterludeInstance.transform.SetParent(transform);
             }
-            return this;
         }
-        internal void UpdateInterludeAfterSceneChange() {
-            SetupInterludeIfNeeded();
-        }
+
     }
 }

@@ -29,8 +29,6 @@ namespace Oneiric.Theater {
             SceneManager.SetActiveScene(SceneManager.GetSceneByName(key));
             await AnimateOutInterlude();
 
-            UpdateInterludeAfterSceneChange();
-
             Debug.Log("[TheaterSingleton] Switching Root Complete, loaded additive stages: " + _loadedAdditiveStage.Count);
 
             _currentRoot = new Stage(key);

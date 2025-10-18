@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8083347403590282937}
   - component: {fileID: 1299129998153944406}
   m_Layer: 0
-  m_Name: Interlude
+  m_Name: FallbackInterlude
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

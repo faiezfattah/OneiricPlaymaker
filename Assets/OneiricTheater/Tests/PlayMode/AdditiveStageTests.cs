@@ -26,6 +26,14 @@ public class AdditiveStageTests {
         Assert.AreEqual(Utils.sceneKey3, Theater.LoadedAdditiveStages[0].key);
     }
     [UnityTest]
+    public IEnumerator LoadAdditiveStage_IgnoresDuplicateStageRequests() {
+        yield return Theater.LoadAdditiveStageAsync(Utils.sceneKey2).ToCoroutine();
+        yield return Theater.LoadAdditiveStageAsync(Utils.sceneKey2).ToCoroutine();
+
+        Assert.AreEqual(1, Theater.LoadedAdditiveStages.Length);
+        Assert.AreEqual(Utils.sceneKey2, Theater.LoadedAdditiveStages[0].key);
+    }
+    [UnityTest]
     public IEnumerator UnloadAdditiveStageAsync_UnloadsSpecifiedAdditiveStage() {
         yield return Theater.LoadAdditiveStageAsync(Utils.sceneKey4).ToCoroutine();
 
@@ -35,6 +43,15 @@ public class AdditiveStageTests {
 
 
         Assert.AreEqual(0, Theater.LoadedAdditiveStages.Length);
+    }
+    [UnityTest]
+    public IEnumerator UnloadAdditiveStageAsync_IgnoresUnknownStage() {
+        yield return Theater.LoadAdditiveStageAsync(Utils.sceneKey4).ToCoroutine();
+
+        yield return Theater.UnloadAdditiveStageAsync("UnknownStage").ToCoroutine();
+
+        Assert.AreEqual(1, Theater.LoadedAdditiveStages.Length);
+        Assert.AreEqual(Utils.sceneKey4, Theater.LoadedAdditiveStages[0].key);
     }
     [UnityTest]
     public IEnumerator LoadMultipleAdditiveStages_WorksCorrectly() {
@@ -54,5 +71,13 @@ public class AdditiveStageTests {
         Assert.AreEqual(2, Theater.LoadedAdditiveStages.Length);
         Assert.AreEqual(Utils.sceneKey3, Theater.LoadedAdditiveStages[0].key);
         Assert.AreEqual(Utils.sceneKey5, Theater.LoadedAdditiveStages[1].key);
+    }
+    [UnityTest]
+    public IEnumerator UnloadAllAdditiveStages_RemovesEveryLoadedStage() {
+        yield return Theater.LoadAdditiveStageAsync(Utils.sceneKey2, Utils.sceneKey3, Utils.sceneKey4).ToCoroutine();
+
+        yield return Theater.UnloadAllAdditiveStages().ToCoroutine();
+
+        Assert.AreEqual(0, Theater.LoadedAdditiveStages.Length);
     }
 }

@@ -54,5 +54,18 @@ public class RootStageTests {
         Assert.IsNotNull(Theater.CurrentRoot);
         Assert.AreEqual(0, Theater.LoadedAdditiveStages.Length);
     }
+    [UnityTest]
+    public IEnumerator SwitchRootAsync_SameKeyKeepsExistingAdditiveStages() {
+        yield return Theater.LoadAdditiveStageAsync(Utils.sceneKey2).ToCoroutine();
+
+        Assert.AreEqual(1, Theater.LoadedAdditiveStages.Length);
+
+        yield return Theater.SwitchRootAsync(Utils.sceneKey).ToCoroutine();
+
+        Assert.AreEqual(Utils.sceneKey, SceneManager.GetActiveScene().name);
+        Assert.AreEqual(Utils.sceneKey, Theater.CurrentRoot.key);
+        Assert.AreEqual(1, Theater.LoadedAdditiveStages.Length);
+        Assert.AreEqual(Utils.sceneKey2, Theater.LoadedAdditiveStages[0].key);
+    }
 }
 
