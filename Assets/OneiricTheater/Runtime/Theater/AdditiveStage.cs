@@ -2,55 +2,53 @@ using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Linq;
 
 namespace Oneiric.Theater {
     public class AdditiveStage {
         List<Stage> _loadedAdditiveStage = new();
+        IStageLoader _loader = new SceneManagerLoader();
         public int Count => _loadedAdditiveStage.Count;
-        public AsyncOperation LoadAdditiveStageAsync(string key) {
+        public IStageOperation LoadAdditiveStageAsync(string key) {
             if (_loadedAdditiveStage.Exists(s => s.key == key)) {
                 Debug.LogWarning($"[AdditiveStage] Stage with key {key} is already loaded.");
-                return null;
+                return new CompletedOperation();
             }
-            var task = SceneManager.LoadSceneAsync(key, LoadSceneMode.Additive);
+            var task = _loader.LoadStage(key);
             _loadedAdditiveStage.Add(new Stage(key));
             return task;
         }
-        public UniTask LoadAdditiveStageAsync(params string[] key) {
+        public IStageOperation LoadAdditiveStageAsync(params string[] key) {
             foreach (var k in key) {
                 if (_loadedAdditiveStage.Exists(s => s.key == k)) {
                     Debug.LogWarning($"[AdditiveStage] Stage with key {k} is already loaded.");
-                    return UniTask.CompletedTask;
+                    return new CompletedOperation();
                 }
             }
-            var tasks = new List<UniTask>();
-            foreach (var k in key) {
-                var t = SceneManager.LoadSceneAsync(k, LoadSceneMode.Additive);
-                _loadedAdditiveStage.Add(new Stage(k));
-                tasks.Add(t.ToUniTask());
-            }
-            return UniTask.WhenAll(tasks);
+
+            var task = _loader.LoadStage(key);
+            return task;
         }
-        public AsyncOperation LoadAdditiveStageAsync(Stage stage) {
+        public IStageOperation LoadAdditiveStageAsync(Stage stage) {
             if (_loadedAdditiveStage.Exists(s => s.key == stage.key)) {
                 Debug.LogWarning($"[AdditiveStage] Stage with key {stage.key} is already loaded.");
-                return null;
+                return new CompletedOperation();
             }
-            var task = SceneManager.LoadSceneAsync(stage.key, LoadSceneMode.Additive);
+            var task = _loader.LoadStage(stage.key);
             _loadedAdditiveStage.Add(stage);
             return task;
         }
-        public async UniTask UnloadAdditiveStageAsync(string key) {
+        public IStageOperation UnloadAdditiveStageAsync(string key) {
             var stage = Find(key);
             if (stage == null) {
                 Debug.LogWarning($"[AdditiveStage] Stage with key {key} is not loaded.");
-                return;
+                return new CompletedOperation();
             }
-            await SceneManager.UnloadSceneAsync(stage.key);
             _loadedAdditiveStage.Remove(stage);
+            return _loader.UnloadStage(stage.key);
         }
         
-        public async UniTask UnloadAdditiveStageAsync(params string[] key) {
+        public IStageOperation UnloadAdditiveStageAsync(params string[] key) {
             var stages = new List<Stage>();
             foreach (var k in key) {
                 var stage = Find(k);
@@ -60,10 +58,10 @@ namespace Oneiric.Theater {
                 }
                 stages.Add(stage);
             }
-            if (stages.Count == 0) return;
+            if (stages.Count == 0) return new CompletedOperation();
 
-            await UniTask.WhenAll(stages.Select(s => SceneManager.UnloadSceneAsync(s.key).ToUniTask()));
             _loadedAdditiveStage.RemoveAll(s => stages.Contains(s));
+            return _loader.UnloadStage(stages.Select(s => s.key).ToArray());
         }
         public bool Contains(Stage stage) {
             return _loadedAdditiveStage.Contains(stage);
@@ -75,11 +73,7 @@ namespace Oneiric.Theater {
             return _loadedAdditiveStage.ToArray();
         }
         public async UniTask UnloadAll() {
-            var unloadTasks = new List<UniTask>();
-            foreach (var stage in _loadedAdditiveStage) {
-                unloadTasks.Add(SceneManager.UnloadSceneAsync(stage.key).ToUniTask());
-            }
-            await UniTask.WhenAll(unloadTasks);
+            _loader.UnloadStage(_loadedAdditiveStage.Select(s => s.key).ToArray());
             _loadedAdditiveStage.Clear();
         }
     }

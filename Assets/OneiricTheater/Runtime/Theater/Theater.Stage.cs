@@ -1,8 +1,5 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Threading.Tasks;
-using PlasticGui.CloudDrive;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -26,7 +23,7 @@ namespace Oneiric.Theater {
                 interludeManager.OnLoadingInterlude(task.progress);
                 await UniTask.Yield();
             }
-            
+
             SceneManager.SetActiveScene(SceneManager.GetSceneByName(key));
             await interludeManager.AnimateOutInterlude();
 
@@ -42,11 +39,9 @@ namespace Oneiric.Theater {
 
             await SwitchRootInternal(scope.rootStage.key);
             var progress = Progress.Create<float>((value) => process = value / processCount);
-            
-            var loadTasks = new List<UniTask>();
-            foreach (var stage in scope.stagesToLoad) {
-                loadTasks.Add(additiveStage.LoadAdditiveStageAsync(stage).ToUniTask(progress));
-            }
+
+            var task = additiveStage.LoadAdditiveStageAsync(scope.stagesToLoad.Select(s => s.key).ToArray());
+            await task.WaitAsync(progress);
         }
         internal async UniTask UnloadAllStackedStages() {
             while (_loadedStackedStage.Count > 0) {

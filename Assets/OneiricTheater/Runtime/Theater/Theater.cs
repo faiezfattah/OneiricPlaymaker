@@ -7,12 +7,12 @@ namespace Oneiric.Theater {
         public static Stage[] LoadedAdditiveStages => TheaterSingleton.Instance.additiveStage.GetAllLoadedStages();
         public static void LoadAdditiveStage(string key) => TheaterSingleton.Instance.additiveStage.LoadAdditiveStageAsync(key);
         public static void LoadAdditiveStage(params string[] keys) => TheaterSingleton.Instance.additiveStage.LoadAdditiveStageAsync(keys);
-        public static void UnloadAdditiveStage(string key) => TheaterSingleton.Instance.additiveStage.UnloadAdditiveStageAsync(key).Forget();
-        public static void UnloadAdditiveStage(params string[] keys) => TheaterSingleton.Instance.additiveStage.UnloadAdditiveStageAsync(keys).Forget();
-        public static UniTask LoadAdditiveStageAsync(string key) => TheaterSingleton.Instance.additiveStage.LoadAdditiveStageAsync(key).ToUniTask();
-        public static UniTask LoadAdditiveStageAsync(params string[] keys) => TheaterSingleton.Instance.additiveStage.LoadAdditiveStageAsync(keys);
-        public static UniTask UnloadAdditiveStageAsync(string key) => TheaterSingleton.Instance.additiveStage.UnloadAdditiveStageAsync(key);
-        public static UniTask UnloadAdditiveStageAsync(params string[] keys) => TheaterSingleton.Instance.additiveStage.UnloadAdditiveStageAsync(keys);
+        public static void UnloadAdditiveStage(string key) => TheaterSingleton.Instance.additiveStage.UnloadAdditiveStageAsync(key).WaitAsync().Forget();
+        public static void UnloadAdditiveStage(params string[] keys) => TheaterSingleton.Instance.additiveStage.UnloadAdditiveStageAsync(keys).WaitAsync().Forget();
+        public static UniTask LoadAdditiveStageAsync(string key) => TheaterSingleton.Instance.additiveStage.LoadAdditiveStageAsync(key).WaitAsync();
+        public static UniTask LoadAdditiveStageAsync(params string[] keys) => TheaterSingleton.Instance.additiveStage.LoadAdditiveStageAsync(keys).WaitAsync();
+        public static UniTask UnloadAdditiveStageAsync(string key) => TheaterSingleton.Instance.additiveStage.UnloadAdditiveStageAsync(key).WaitAsync();
+        public static UniTask UnloadAdditiveStageAsync(params string[] keys) => TheaterSingleton.Instance.additiveStage.UnloadAdditiveStageAsync(keys).WaitAsync();
         public static UniTask UnloadAllAdditiveStages() => TheaterSingleton.Instance.additiveStage.UnloadAll();
         #endregion
 
