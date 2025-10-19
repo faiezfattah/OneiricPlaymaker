@@ -2,6 +2,7 @@
 using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 using Oneiric.Theater;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
@@ -12,19 +13,22 @@ using UnityEditor;
 public class InterludeTest {
 	[UnitySetUp]
 	public IEnumerator SetUp() {
-		yield return Theater.SwitchRootAsync(Utils.sceneKey).ToCoroutine();
+		yield return Theater.SwitchRootAsync(Utils.mainSceneKey).ToCoroutine();
 		yield return Theater.UnloadAllAdditiveStages().ToCoroutine();
 	}
 
 	[UnityTest]
 	public IEnumerator SwitchingRoot_CleansUpSceneScopedInterludes() {
-		var mockInterlude = new GameObject("InterludeTesting").AddComponent<InterludeExample>();
+		var mockInterlude = new GameObject("InterludeTesting").AddComponent<MockInterlude>();
 
-		var interludes = GameObject.FindObjectsByType<Interlude>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-		Assert.AreEqual(2, interludes.Length, "Expected 2 interludes in the scene (one default one + our mock)");
 
-		yield return Theater.SwitchRootAsync(Utils.sceneKey2).ToCoroutine();
-		yield return null;
+		Theater.SwitchRoot(Utils.sceneKey1);
+        yield return null;
+		
+        var interludes = GameObject.FindObjectsByType<Interlude>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        Assert.AreEqual(2, interludes.Length, "Expected 2 interludes in the scene (one default one + our mock), current: " + string.Join<string>(", ", interludes.Select(i => i.name)));
+
+        yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey1);
 
 		var interludesAfterSwitch = GameObject.FindObjectsByType<Interlude>(FindObjectsInactive.Include, FindObjectsSortMode.None);
 		Assert.AreEqual(1, interludesAfterSwitch.Length, "Expected mock interlude to be destroyed");
@@ -35,12 +39,12 @@ public class InterludeTest {
 	public IEnumerator SetInterlude_UsesProvidedInterludeDuringSwitch() {
 		var mockInterlude = new GameObject("InterludeTesting").AddComponent<InterludeExample>();
 
-		Theater.SwitchRoot(Utils.sceneKey3, mockInterlude);
+		Theater.SwitchRoot(Utils.sceneKey2, mockInterlude);
 		yield return null;
 
 		Assert.AreEqual(mockInterlude, Theater.ExecutingInterlude);
 
-		yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey3);
+		yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey2);
 		Assert.AreEqual(mockInterlude, Theater.ExecutingInterlude);
 	}
 
@@ -48,9 +52,9 @@ public class InterludeTest {
 	public IEnumerator SwitchingRootAfterOverride_RevertsToFallbackInterlude() {
 		var mockInterlude = new GameObject("InterludeOverride").AddComponent<InterludeExample>();
 
-		Theater.SwitchRoot(Utils.sceneKey4, mockInterlude);
+		Theater.SwitchRoot(Utils.sceneKey3, mockInterlude);
 
-		yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey4);
+		yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey3);
 		Assert.AreEqual(mockInterlude, Theater.ExecutingInterlude, "Override interlude should be active after switch");
 
 		yield return Theater.SwitchRootAsync(Utils.sceneKey5).ToCoroutine();
@@ -68,15 +72,15 @@ public class InterludeTest {
 		SpyInterlude.Reset();
 		var spyInterlude = new GameObject("SpyInterlude").AddComponent<SpyInterlude>();
 
-		Theater.SwitchRoot(Utils.sceneKey3, spyInterlude);
+		Theater.SwitchRoot(Utils.sceneKey2, spyInterlude);
 
-		yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey3);
+		yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey2);
 
 		Assert.IsTrue(SpyInterlude.InterludeInCalled, "InterludeIn should be called during root switch.");
 		Assert.IsTrue(SpyInterlude.InterludeOutCalled, "InterludeOut should be called after root switch.");
 		Assert.GreaterOrEqual(SpyInterlude.OnLoadingCallCount, 1, "OnLoading should be invoked at least once during root load.");
 
-		yield return Theater.SwitchRootAsync(Utils.sceneKey).ToCoroutine();
+		yield return Theater.SwitchRootAsync(Utils.mainSceneKey).ToCoroutine();
         yield return null;
         Assert.IsFalse(Theater.ExecutingInterlude == spyInterlude, "Spy interlude should be cleaned up after switching root.");
 
@@ -104,15 +108,15 @@ public class InterludeTest {
 		var prefab = AssetDatabase.LoadAssetAtPath<InterludeExample>(prefabPath);
 		Assert.IsNotNull(prefab, "Prefab could not be created for override test.");
 
-		Theater.SwitchRoot(Utils.sceneKey3, prefab);
+		Theater.SwitchRoot(Utils.sceneKey2, prefab);
 
-		yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey3);
+		yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey2);
 
 		var executing = Theater.ExecutingInterlude;
 		Assert.IsNotNull(executing, "Executing interlude should be assigned after prefab override.");
 		Assert.AreNotSame(prefab, executing, "Prefab asset should not be the executing instance.");
 
-		yield return Theater.SwitchRootAsync(Utils.sceneKey4).ToCoroutine();
+		yield return Theater.SwitchRootAsync(Utils.sceneKey3).ToCoroutine();
 		yield return null;
 		Assert.IsTrue(executing == null || executing.Equals(null), "Instantiated override should be cleaned up after subsequent switch.");
 
@@ -124,28 +128,42 @@ public class InterludeTest {
 	}
 #endif
 
-	private class SpyInterlude : Interlude {
-		public static bool InterludeInCalled { get; private set; }
-		public static bool InterludeOutCalled { get; private set; }
-		public static int OnLoadingCallCount { get; private set; }
-		public static void Reset() {
-			InterludeInCalled = false;
-			InterludeOutCalled = false;
-			OnLoadingCallCount = 0;
-		}
+    private class SpyInterlude : Interlude {
+        public static bool InterludeInCalled { get; private set; }
+        public static bool InterludeOutCalled { get; private set; }
+        public static int OnLoadingCallCount { get; private set; }
+        public static void Reset() {
+            InterludeInCalled = false;
+            InterludeOutCalled = false;
+            OnLoadingCallCount = 0;
+        }
+
+        public override UniTask InterludeIn() {
+            InterludeInCalled = true;
+            return UniTask.CompletedTask;
+        }
+
+        public override UniTask InterludeOut() {
+            InterludeOutCalled = true;
+            return UniTask.CompletedTask;
+        }
+
+        public override void OnLoading(float progress) {
+            OnLoadingCallCount++;
+        }
+    }
+     class MockInterlude : Interlude {
 
 		public override UniTask InterludeIn() {
-			InterludeInCalled = true;
 			return UniTask.CompletedTask;
 		}
 
 		public override UniTask InterludeOut() {
-			InterludeOutCalled = true;
 			return UniTask.CompletedTask;
 		}
 
 		public override void OnLoading(float progress) {
-			OnLoadingCallCount++;
+            return;
 		}
 	}
 }
