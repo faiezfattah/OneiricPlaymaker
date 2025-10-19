@@ -5,9 +5,10 @@ namespace Oneiric.Theater {
     public partial class TheaterSingleton : MonoBehaviour {
         [SerializeField] Interlude fallbackInterludeInstance;
         internal InterludeManager interludeManager;
-        
-        internal void Awake() {
+        void OnEnable() {
             interludeManager = new InterludeManager(fallbackInterludeInstance, transform);
+        }
+        internal void Awake() {
             SetupSingleton();
 
             _currentRoot = new Stage(SceneManager.GetActiveScene().name);

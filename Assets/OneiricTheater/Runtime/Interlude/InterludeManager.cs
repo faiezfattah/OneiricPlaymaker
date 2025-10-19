@@ -1,4 +1,8 @@
 using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks.Triggers;
+using Mono.Cecil;
+
+
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -13,11 +17,23 @@ namespace Oneiric.Theater {
         Interlude? _sceneDefinedInterludeInstance;
         Interlude? _functionOverrideInterludeInstance;
         public InterludeManager(Interlude fallbackInterlude, Transform parent) {
-            _fallbackInterludeInstance = fallbackInterlude;
             this.parent = parent;
-            SetupInterlude();
+            
+            if (fallbackInterlude == null){
+                throw new System.ArgumentNullException(nameof(_fallbackInterludeInstance), "Fallback interlude prefab is not assigned on Theater.");
+            }
+            else if (fallbackInterlude.gameObject.scene == null && Object.Instantiate(fallbackInterlude, parent) is Interlude instance) {
+                _fallbackInterludeInstance = instance;
+            } else {
+                var asset = Resources.Load<Interlude>("FallbackInterlude");
+                if (asset == null) {
+                    throw new System.ArgumentNullException(nameof(_fallbackInterludeInstance), "Fallback interlude prefab could not be found in Resources/Folder.");
+                }
+                _fallbackInterludeInstance = Object.Instantiate(asset, parent);
+                _fallbackInterludeInstance.name = "[Resources] FallbackInterlude";
+            }
+            SetupInterludeIfNeeded();
         }
-        
         
         internal Interlude GetInterlude() {
             if (_functionOverrideInterludeInstance != null) return _functionOverrideInterludeInstance;
@@ -37,18 +53,6 @@ namespace Oneiric.Theater {
             var instance = GetInterlude();
             await instance.InterludeOut();
             
-            SetupInterludeIfNeeded();
-        }
-
-        internal void SetupInterlude() {
-            if (_fallbackInterludeInstance == null)
-                throw new System.ArgumentNullException(nameof(_fallbackInterludeInstance), "Fallback interlude prefab is not assigned on Theater.");
-
-            if (_fallbackInterludeInstance != null) return;
-
-            if (Object.Instantiate(_fallbackInterludeInstance, parent) is Interlude instance) {
-                _fallbackInterludeInstance = instance;
-            }
             SetupInterludeIfNeeded();
         }
 

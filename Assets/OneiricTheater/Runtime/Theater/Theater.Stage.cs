@@ -22,11 +22,11 @@ namespace Oneiric.Theater {
             await interludeManager.AnimateInInterlude();
 
             var task = SceneManager.LoadSceneAsync(key, LoadSceneMode.Single);
-
             while (!task.isDone) {
                 interludeManager.OnLoadingInterlude(task.progress);
                 await UniTask.Yield();
             }
+            
             SceneManager.SetActiveScene(SceneManager.GetSceneByName(key));
             await interludeManager.AnimateOutInterlude();
 

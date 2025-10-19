@@ -21,7 +21,6 @@ public class InterludeTest {
 	public IEnumerator SwitchingRoot_CleansUpSceneScopedInterludes() {
 		var mockInterlude = new GameObject("InterludeTesting").AddComponent<MockInterlude>();
 
-
 		Theater.SwitchRoot(Utils.sceneKey1);
         yield return null;
 		
@@ -42,10 +41,12 @@ public class InterludeTest {
 		Theater.SwitchRoot(Utils.sceneKey2, mockInterlude);
 		yield return null;
 
-		Assert.AreEqual(mockInterlude, Theater.ExecutingInterlude);
+		Assert.AreEqual(mockInterlude, Theater.ExecutingInterlude, "Expected override interlude to be active during switch");
 
-		yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey2);
-		Assert.AreEqual(mockInterlude, Theater.ExecutingInterlude);
+        yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey2);
+        yield return null;
+        
+		Assert.AreNotEqual(mockInterlude, Theater.ExecutingInterlude, "Expected override interlude to be cleaned up after switch completion");
 	}
 
 	[UnityTest]
