@@ -1,6 +1,6 @@
 namespace Oneiric.Playmaker {
     public enum CharacterEvent {
-        MoveInput,
+        MoveInputChange,
         MoveInputStopped,
         ShiftInput,
         JumpInput,

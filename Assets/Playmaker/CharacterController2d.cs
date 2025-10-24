@@ -5,6 +5,7 @@ namespace Oneiric.Playmaker {
     public class CharacterController2d : MonoBehaviour {
         [SerializeField] Rigidbody2D rb;
         StateMachine<CharacterState, CharacterEvent> mainFsm;
+        CharacterContext context;
         float moveInput;
         bool HasMoveInput() => moveInput != 0;
         // is grounded function
@@ -14,12 +15,13 @@ namespace Oneiric.Playmaker {
         }
         void OnEnable() {
             mainFsm = new StateMachine<CharacterState, CharacterEvent>();
-            var context = new CharacterContext {
+            context = new CharacterContext {
                 moveInputHorizontal = () => moveInput,
                 mainFsm = mainFsm,
                 rigidbody2D = rb,
                 isGrounded = IsGrounded
             };
+            
             var groundedFsm = new GroundedStateMachine(context);
             var airborneFsm = new AirborneStateMachine(context);
 
@@ -41,7 +43,7 @@ namespace Oneiric.Playmaker {
             moveInput = horizontal;
 
             if (horizontal == 0) mainFsm.Trigger(CharacterEvent.MoveInputStopped);
-            else mainFsm.Trigger(CharacterEvent.MoveInput);
+            else mainFsm.Trigger(CharacterEvent.MoveInputChange);
         }
 
         public void Jump() {

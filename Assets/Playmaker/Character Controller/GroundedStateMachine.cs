@@ -1,30 +1,36 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityHFSM;
 
 namespace Oneiric.Playmaker {
     public class GroundedStateMachine : StateMachine<CharacterState, GroundedSubstate, CharacterEvent> {
-        public GroundedStateMachine(CharacterContext context) : base() {
+        public GroundedStateMachine(CharacterContext context) : base(rememberLastState: true) {
             this.AddState(GroundedSubstate.Idle, new State<GroundedSubstate, CharacterEvent> (
-                onEnter: _ => Debug.Log("entering idle state")
+                onEnter: _ => Debug.Log("entering Grounded:Idle state")
             ));
             this.AddState(GroundedSubstate.Moving, new State<GroundedSubstate, CharacterEvent>(
-                onEnter: _ => Debug.Log("entering moving state"),
+                onEnter: _ => Debug.Log("entering Grounded:Moving state"),
                 onLogic: state => {
                     context.rigidbody2D.linearVelocityX = context.moveInputHorizontal() * 5f;
-                }
+                },
+                needsExitTime: true,
+                canExit: _ => context.rigidbody2D.linearVelocityX == 0
             ));
-            this.AddTwoWayTriggerTransition(
-                CharacterEvent.MoveInput,
+            this.AddTriggerTransitionFromAny(CharacterEvent.MoveInputChange,
+                to: GroundedSubstate.Moving
+            );
+            this.AddTriggerTransitionFromAny(CharacterEvent.MoveInputStopped,
+                to: GroundedSubstate.Idle
+            );
+
+            AddTwoWayTransition(
                 new Transition<GroundedSubstate>(
                     from: GroundedSubstate.Idle,
                     to: GroundedSubstate.Moving,
-                    condition: _ => context.moveInputHorizontal() != 0
+                    condition: s => context.moveInputHorizontal() != 0
                 )
             );
-            this.AddExitTriggerTransitionFromAny(CharacterEvent.JumpInput);
-            this.AddTriggerTransition(CharacterEvent.MoveInputStopped, GroundedSubstate.Moving, GroundedSubstate.Idle);
-            this.AddTriggerTransitionFromAny(CharacterEvent.Landed, GroundedSubstate.Idle, condition: (s) => context.moveInputHorizontal() == 0);
-            this.AddTriggerTransitionFromAny(CharacterEvent.Landed, GroundedSubstate.Moving, condition: s => context.moveInputHorizontal() > 0);
+
             this.SetStartState(GroundedSubstate.Idle);
         }
     }
