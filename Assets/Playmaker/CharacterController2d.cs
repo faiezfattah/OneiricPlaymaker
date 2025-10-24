@@ -4,26 +4,22 @@ using UnityHFSM;
 namespace Oneiric.Playmaker {
     public class CharacterController2d : MonoBehaviour {
         [SerializeField] Rigidbody2D rb;
+        [SerializeField] float groundCastDistance = 0.1f;
         StateMachine<CharacterState, CharacterEvent> mainFsm;
-        CharacterContext context;
-        float moveInput;
-        bool HasMoveInput() => moveInput != 0;
-        // is grounded function
+        CharacterContext _context;
         bool IsGrounded() {
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, 0.1f, LayerMask.GetMask("Ground"));
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, groundCastDistance, LayerMask.GetMask("Ground"));
             return hit.collider != null;
         }
         void OnEnable() {
             mainFsm = new StateMachine<CharacterState, CharacterEvent>();
-            context = new CharacterContext {
-                moveInputHorizontal = () => moveInput,
+            _context = new CharacterContext {
                 mainFsm = mainFsm,
                 rigidbody2D = rb,
-                isGrounded = IsGrounded
             };
             
-            var groundedFsm = new GroundedStateMachine(context);
-            var airborneFsm = new AirborneStateMachine(context);
+            var groundedFsm = new GroundedStateMachine(_context);
+            var airborneFsm = new AirborneStateMachine(_context);
 
             mainFsm.AddState(CharacterState.Grounded, groundedFsm);
             mainFsm.AddState(CharacterState.Airborne, airborneFsm);
@@ -37,10 +33,11 @@ namespace Oneiric.Playmaker {
 
         void FixedUpdate() {
             mainFsm.OnLogic();
+            _context.isGrounded = IsGrounded();
         }
 
         public void Move(float horizontal) {
-            moveInput = horizontal;
+            _context.moveInputHorizontal = horizontal;
 
             if (horizontal == 0) mainFsm.Trigger(CharacterEvent.MoveInputStopped);
             else mainFsm.Trigger(CharacterEvent.MoveInputChange);

@@ -11,7 +11,7 @@ namespace Oneiric.Playmaker {
             this.AddState(GroundedSubstate.Moving, new State<GroundedSubstate, CharacterEvent>(
                 onEnter: _ => Debug.Log("entering Grounded:Moving state"),
                 onLogic: state => {
-                    context.rigidbody2D.linearVelocityX = context.moveInputHorizontal() * 5f;
+                    context.rigidbody2D.linearVelocityX = context.moveInputHorizontal * 5f;
                 },
                 needsExitTime: true,
                 canExit: _ => context.rigidbody2D.linearVelocityX == 0
@@ -27,7 +27,7 @@ namespace Oneiric.Playmaker {
                 new Transition<GroundedSubstate>(
                     from: GroundedSubstate.Idle,
                     to: GroundedSubstate.Moving,
-                    condition: s => context.moveInputHorizontal() != 0
+                    condition: s => context.moveInputHorizontal != 0
                 )
             );
 

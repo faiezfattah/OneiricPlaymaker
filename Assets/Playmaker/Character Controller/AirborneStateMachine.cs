@@ -11,7 +11,7 @@ namespace Oneiric.Playmaker {
                     // _wasAscending = true;
                 },
                 onLogic: _ => {
-                    context.rigidbody2D.linearVelocityX = context.moveInputHorizontal() * 5f;
+                    context.rigidbody2D.linearVelocityX = context.moveInputHorizontal * 5f;
                 },
                 needsExitTime: true,
                 canExit: s => context.rigidbody2D.linearVelocityY <= 0
@@ -22,10 +22,10 @@ namespace Oneiric.Playmaker {
                     // _coyoteTimer = 0;
                 },
                 onLogic: state => {
-                    context.rigidbody2D.linearVelocityX = context.moveInputHorizontal() * 5f;
+                    context.rigidbody2D.linearVelocityX = context.moveInputHorizontal * 5f;
                     // _coyoteTimer += Time.deltaTime;
                     // _hasCoyote = _coyoteTimer <= _coyote && _wasAscending;
-                    if (context.isGrounded()) Trigger(CharacterEvent.Landed);
+                    if (context.isGrounded) Trigger(CharacterEvent.Landed);
                 },
                 onExit: s => {
                     // _hasCoyote = false;
@@ -36,27 +36,15 @@ namespace Oneiric.Playmaker {
             // falling
             this.AddTransitionFromAny(
                 to: AirborneSubstate.Descend,
-                condition: s => !context.isGrounded()
+                condition: s => !context.isGrounded
             );
 
             // jumping
-            this.AddTriggerTransitionFromAny(
-                CharacterEvent.JumpInput,
+            this.AddTransitionFromAny(
                 to: AirborneSubstate.Ascend,
-                condition: s => context.isGrounded()
+                condition: s => context.isGrounded
             );
-            // this.AddTransitionFromAny(
-            //     to: AirborneSubstate.Descend,
-            // );
-
-            // coyote
-            // this.AddTriggerTransition(CharacterEvent.JumpInput, new Transition<AirborneSubstate>(
-            //     from: AirborneSubstate.Descend,
-            //     to: AirborneSubstate.Ascend,
-            //     condition: s => _hasCoyote
-            // ));
             this.AddExitTriggerTransitionFromAny(CharacterEvent.Landed);
-            SetStartState(AirborneSubstate.Ascend);
         }
     }
 }
