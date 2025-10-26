@@ -6,27 +6,19 @@ namespace Oneiric.Playmaker {
         public AirborneStateMachine(CharacterContext context) : base() {
             AddState(AirborneSubstate.Ascend, new State<AirborneSubstate>(
                 onEnter: _ => {
-                    Debug.Log("entered Airborne:Ascend");
-                    context.rigidbody2D.linearVelocityY = 5f;
-                    // _wasAscending = true;
+                    context.rigidbody2D.linearVelocityY = context.jumpForce;
                 },
                 onLogic: _ => {
-                    context.rigidbody2D.linearVelocityX = context.moveInputHorizontal * 5f;
+                    context.rigidbody2D.linearVelocityX = context.moveInputHorizontal * context.characterSpeed;
                 },
                 needsExitTime: true,
                 canExit: s => context.isGrounded
             ));
             AddState(AirborneSubstate.Descend, new State<AirborneSubstate>(
                 onEnter: _ => {
-                    Debug.Log("entered Airborne:Descend");
-                    // _coyoteTimer = 0;
                 },
                 onLogic: state => {
-                    context.rigidbody2D.linearVelocityX = context.moveInputHorizontal * 5f;
-                },
-                onExit: s => {
-                    // _hasCoyote = false;
-                    // _wasAscending = false;
+                    context.rigidbody2D.linearVelocityX = context.moveInputHorizontal * context.characterSpeed;
                 }
             ));
 

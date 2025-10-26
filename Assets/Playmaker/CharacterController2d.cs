@@ -3,29 +3,33 @@ using UnityHFSM;
 
 namespace Oneiric.Playmaker {
     public class CharacterController2d : MonoBehaviour {
-        [SerializeField] Rigidbody2D rb;
-        [SerializeField, Tooltip("Calculated as the sprite half-height + the ground check range")] float groundCastDistance = 0.1f;
+        [SerializeField] public CharacterContext context;
         StateMachine<CharacterState, CharacterEvent> mainFsm;
-        CharacterContext _context;
         bool IsGrounded() {
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, groundCastDistance, LayerMask.GetMask("Ground"));
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, Vector2.down, context.groundCastDistance, LayerMask.GetMask("Ground"));
             return hit.collider != null;
         }
         void OnEnable() {
             mainFsm = new StateMachine<CharacterState, CharacterEvent>();
-            _context = new CharacterContext {
-                mainFsm = mainFsm,
-                rigidbody2D = rb,
-            };
+            context.mainFsm = mainFsm;
             
-            var groundedFsm = new GroundedStateMachine(_context);
-            var airborneFsm = new AirborneStateMachine(_context);
+            var groundedFsm = new GroundedStateMachine(context);
+            var airborneFsm = new AirborneStateMachine(context);
 
             mainFsm.AddState(CharacterState.Grounded, groundedFsm);
             mainFsm.AddState(CharacterState.Airborne, airborneFsm);
 
-            mainFsm.AddTriggerTransition(CharacterEvent.JumpInput, CharacterState.Grounded, CharacterState.Airborne, condition: s => _context.isGrounded);
-            mainFsm.AddTriggerTransition(CharacterEvent.Landed, CharacterState.Airborne, CharacterState.Grounded);
+            mainFsm.AddTriggerTransition(
+                trigger: CharacterEvent.JumpInput,
+                from: CharacterState.Grounded,
+                to: CharacterState.Airborne,
+                condition: s => context.isGrounded);
+            
+            mainFsm.AddTriggerTransition(
+                trigger: CharacterEvent.Landed,
+                from: CharacterState.Airborne,
+                to: CharacterState.Grounded
+            );
 
             mainFsm.SetStartState(CharacterState.Grounded);
             mainFsm.Init();
@@ -33,15 +37,13 @@ namespace Oneiric.Playmaker {
 
         void FixedUpdate() {
             mainFsm.OnLogic();
-            _context.isGrounded = IsGrounded();
-            Debug.Log("isGrounded: " + _context.isGrounded);
+            context.isGrounded = IsGrounded();
         }
 
         public void Move(float horizontal) {
-            _context.moveInputHorizontal = horizontal;
+            context.moveInputHorizontal = horizontal;
 
-            if (horizontal == 0) mainFsm.Trigger(CharacterEvent.MoveInputStopped);
-            else mainFsm.Trigger(CharacterEvent.MoveInputChange);
+            mainFsm.Trigger(CharacterEvent.MoveInputChange);
         }
 
         public void Jump() {
