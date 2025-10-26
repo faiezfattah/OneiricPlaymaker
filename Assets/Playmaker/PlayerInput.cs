@@ -4,23 +4,20 @@ using UnityEngine.InputSystem;
 
 namespace Oneiric.Playmaker {
     public class PlayerInput : MonoBehaviour {
-        public InputAction moveAction;
-        public InputAction jumpAction;
         public CharacterController2d characterController;
         public UnityEvent OnJump;
+        @InputSystem_Actions inputSystem;
         void OnEnable() {
-            moveAction.Enable();
-            jumpAction.Enable();
-            jumpAction.performed += OnJumpPerformed;
-            moveAction.performed += OnMovePerformed;
-            moveAction.canceled += OnMovePerformed;
+            inputSystem = new();
+            inputSystem.Enable();
+            inputSystem.Player.Jump.performed += OnJumpPerformed;
+            inputSystem.Player.Move.performed += OnMovePerformed;
+            inputSystem.Player.Move.canceled += OnMovePerformed;
         }
         void OnDisable() {
-            moveAction.Disable();
-            jumpAction.Disable();
-            jumpAction.performed -= OnJumpPerformed;
-            moveAction.performed -= OnMovePerformed;
-            moveAction.canceled -= OnMovePerformed;
+            inputSystem.Player.Jump.performed -= OnJumpPerformed;
+            inputSystem.Player.Move.performed -= OnMovePerformed;
+            inputSystem.Player.Move.canceled -= OnMovePerformed;
         }
         void OnJumpPerformed(InputAction.CallbackContext context) {
             OnJump.Invoke();

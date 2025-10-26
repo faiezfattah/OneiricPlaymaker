@@ -22,6 +22,7 @@ namespace Oneiric.Playmaker {
             this.AddTriggerTransitionFromAny(CharacterEvent.MoveInputStopped,
                 to: GroundedSubstate.Idle
             );
+            this.AddExitTriggerTransitionFromAny(CharacterEvent.JumpInput);
 
             AddTwoWayTransition(
                 new Transition<GroundedSubstate>(

@@ -7,14 +7,14 @@ namespace Oneiric.Playmaker {
             AddState(AirborneSubstate.Ascend, new State<AirborneSubstate>(
                 onEnter: _ => {
                     Debug.Log("entered Airborne:Ascend");
-                    context.rigidbody2D.linearVelocityY = 5f; 
+                    context.rigidbody2D.linearVelocityY = 5f;
                     // _wasAscending = true;
                 },
                 onLogic: _ => {
                     context.rigidbody2D.linearVelocityX = context.moveInputHorizontal * 5f;
                 },
                 needsExitTime: true,
-                canExit: s => context.rigidbody2D.linearVelocityY <= 0
+                canExit: s => context.isGrounded
             ));
             AddState(AirborneSubstate.Descend, new State<AirborneSubstate>(
                 onEnter: _ => {
@@ -23,9 +23,6 @@ namespace Oneiric.Playmaker {
                 },
                 onLogic: state => {
                     context.rigidbody2D.linearVelocityX = context.moveInputHorizontal * 5f;
-                    // _coyoteTimer += Time.deltaTime;
-                    // _hasCoyote = _coyoteTimer <= _coyote && _wasAscending;
-                    if (context.isGrounded) Trigger(CharacterEvent.Landed);
                 },
                 onExit: s => {
                     // _hasCoyote = false;
@@ -34,15 +31,16 @@ namespace Oneiric.Playmaker {
             ));
 
             // falling
-            this.AddTransitionFromAny(
-                to: AirborneSubstate.Descend,
-                condition: s => !context.isGrounded
+            this.AddTriggerTransitionFromAny(
+                trigger: CharacterEvent.JumpInput,
+                to: AirborneSubstate.Ascend,
+                condition: s => context.isGrounded
             );
 
             // jumping
             this.AddTransitionFromAny(
-                to: AirborneSubstate.Ascend,
-                condition: s => context.isGrounded
+                to: AirborneSubstate.Descend,
+                condition: s => !context.isGrounded
             );
             this.AddExitTriggerTransitionFromAny(CharacterEvent.Landed);
         }

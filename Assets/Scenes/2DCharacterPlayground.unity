@@ -406,7 +406,7 @@ GameObject:
   - component: {fileID: 1497175158}
   m_Layer: 0
   m_Name: Character
-  m_TagString: Ground
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -423,72 +423,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d53b537fd55e4e6ab63032fae8f48eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveAction:
-    m_Name: Move
-    m_Type: 0
-    m_ExpectedControlType: Vector2
-    m_Id: 3b2916f8-2475-4fe2-a8c7-b2030c02e091
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 2D Vector
-      m_Id: b38a47e6-5cd0-4df9-afa4-c248728efd64
-      m_Path: 2DVector
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 4
-    - m_Name: up
-      m_Id: 8846620a-e3e8-4c7d-80e6-8296b4d49e65
-      m_Path: <Keyboard>/w
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: down
-      m_Id: dc3ab2c6-7404-4153-b2af-f8d555659bcc
-      m_Path: <Keyboard>/s
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: left
-      m_Id: 2ad9474e-b8a4-46ab-9fca-8d83584d8d40
-      m_Path: <Keyboard>/a
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    - m_Name: right
-      m_Id: a150fcea-0d89-4218-92f1-5221835945f8
-      m_Path: <Keyboard>/d
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Move
-      m_Flags: 8
-    m_Flags: 0
-  jumpAction:
-    m_Name: Jump
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 1efdc2f2-9ad7-47b9-884d-913a15decb57
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: dca12071-4e90-4ccc-bc7e-c7fb62d7193a
-      m_Path: <Keyboard>/space
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Jump
-      m_Flags: 0
-    m_Flags: 0
   characterController: {fileID: 1497175155}
   OnJump:
     m_PersistentCalls:
@@ -518,6 +452,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rb: {fileID: 1497175158}
+  groundCastDistance: 1.1
 --- !u!212 &1497175156
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -663,9 +598,9 @@ GameObject:
   - component: {fileID: 2058310851}
   - component: {fileID: 2058310850}
   - component: {fileID: 2058310849}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ground
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

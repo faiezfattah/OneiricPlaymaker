@@ -4,7 +4,7 @@ using UnityHFSM;
 namespace Oneiric.Playmaker {
     public class CharacterController2d : MonoBehaviour {
         [SerializeField] Rigidbody2D rb;
-        [SerializeField] float groundCastDistance = 0.1f;
+        [SerializeField, Tooltip("Calculated as the sprite half-height + the ground check range")] float groundCastDistance = 0.1f;
         StateMachine<CharacterState, CharacterEvent> mainFsm;
         CharacterContext _context;
         bool IsGrounded() {
@@ -24,7 +24,7 @@ namespace Oneiric.Playmaker {
             mainFsm.AddState(CharacterState.Grounded, groundedFsm);
             mainFsm.AddState(CharacterState.Airborne, airborneFsm);
 
-            mainFsm.AddTriggerTransition(CharacterEvent.JumpInput, CharacterState.Grounded, CharacterState.Airborne);
+            mainFsm.AddTriggerTransition(CharacterEvent.JumpInput, CharacterState.Grounded, CharacterState.Airborne, condition: s => _context.isGrounded);
             mainFsm.AddTriggerTransition(CharacterEvent.Landed, CharacterState.Airborne, CharacterState.Grounded);
 
             mainFsm.SetStartState(CharacterState.Grounded);
@@ -34,6 +34,7 @@ namespace Oneiric.Playmaker {
         void FixedUpdate() {
             mainFsm.OnLogic();
             _context.isGrounded = IsGrounded();
+            Debug.Log("isGrounded: " + _context.isGrounded);
         }
 
         public void Move(float horizontal) {
@@ -46,8 +47,8 @@ namespace Oneiric.Playmaker {
         public void Jump() {
             mainFsm.Trigger(CharacterEvent.JumpInput);
         }
-        void OnCollisionEnter2D(Collision2D collision) {
-            if (collision.otherCollider.CompareTag("Ground")) {
+        void OnCollisionEnter2D(Collision2D collision) {;
+            if (collision.collider.CompareTag("Ground")) {
                 mainFsm.Trigger(CharacterEvent.Landed);
             }
         }
