@@ -1,5 +1,5 @@
 namespace Oneiric.Playmaker.Core {
-    public interface Interactable {
+    public interface IInteractable {
         void Interact();
     }
 }
