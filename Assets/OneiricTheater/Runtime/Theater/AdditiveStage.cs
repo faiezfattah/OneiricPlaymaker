@@ -73,7 +73,11 @@ namespace Oneiric.Theater {
             return _loadedAdditiveStage.ToArray();
         }
         public async UniTask UnloadAll() {
-            _loader.UnloadStage(_loadedAdditiveStage.Select(s => s.key).ToArray());
+            if (Count == 0) return;
+
+            var task = _loader.UnloadStage(_loadedAdditiveStage.Select(s => s.key).ToArray());
+            await task.WaitAsync();
+
             _loadedAdditiveStage.Clear();
         }
     }

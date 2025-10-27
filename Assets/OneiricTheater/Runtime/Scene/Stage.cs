@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 namespace Oneiric.Theater {
     /// <summary>
@@ -7,8 +8,14 @@ namespace Oneiric.Theater {
     /// It can contain multiple Sets
     /// </summary>
     public class Stage {
-        public string key { get; private set; }
+        public readonly string key;
+        public readonly Scene scene;
+
         public Stage(string key) {
+            this.key = key;
+        }
+        
+        public Stage(string key, Scene scene) {
             this.key = key;
         }
     }

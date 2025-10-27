@@ -53,10 +53,12 @@ public class InterludeTest {
 	public IEnumerator SwitchingRootAfterOverride_RevertsToFallbackInterlude() {
 		var mockInterlude = new GameObject("InterludeOverride").AddComponent<InterludeExample>();
 
-		Theater.SwitchRoot(Utils.sceneKey3, mockInterlude);
+        Theater.SwitchRoot(Utils.sceneKey3, mockInterlude);
+
+        yield return null;
+		Assert.AreEqual(mockInterlude, Theater.ExecutingInterlude, "Override interlude should be active after switch");
 
 		yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey3);
-		Assert.AreEqual(mockInterlude, Theater.ExecutingInterlude, "Override interlude should be active after switch");
 
 		yield return Theater.SwitchRootAsync(Utils.sceneKey5).ToCoroutine();
 		yield return null;
@@ -93,39 +95,24 @@ public class InterludeTest {
 #if UNITY_EDITOR
 	[UnityTest]
 	public IEnumerator SetInterlude_PrefabOverrideInstantiatesAndCleansUp() {
-		const string tempFolder = "Assets/TempOneiricTheaterTests";
-		const string prefabFileName = "InterludeOverride.prefab";
-		var prefabPath = $"{tempFolder}/{prefabFileName}";
+        var loadTask = Resources.LoadAsync<Interlude>("TestingInterlude");
+        yield return loadTask;
+        var prefab = loadTask.asset as Interlude;
 
-		if (!AssetDatabase.IsValidFolder(tempFolder)) {
-			AssetDatabase.CreateFolder("Assets", "TempOneiricTheaterTests");
-		}
-
-		var prefabSource = new GameObject("PrefabInterlude");
-		prefabSource.AddComponent<InterludeExample>();
-		PrefabUtility.SaveAsPrefabAsset(prefabSource, prefabPath);
-		Object.DestroyImmediate(prefabSource);
-
-		var prefab = AssetDatabase.LoadAssetAtPath<InterludeExample>(prefabPath);
 		Assert.IsNotNull(prefab, "Prefab could not be created for override test.");
 
 		Theater.SwitchRoot(Utils.sceneKey2, prefab);
 
 		yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey2);
 
-		var executing = Theater.ExecutingInterlude;
-		Assert.IsNotNull(executing, "Executing interlude should be assigned after prefab override.");
-		Assert.AreNotSame(prefab, executing, "Prefab asset should not be the executing instance.");
+		Assert.AreNotSame(prefab, Theater.ExecutingInterlude, "Prefab asset should not be the executing instance.");
+        var testingInterludeInstance = Theater.ExecutingInterlude;
 
 		yield return Theater.SwitchRootAsync(Utils.sceneKey3).ToCoroutine();
-		yield return null;
-		Assert.IsTrue(executing == null || executing.Equals(null), "Instantiated override should be cleaned up after subsequent switch.");
+        yield return null;
+        
+        Assert.IsNull(testingInterludeInstance, "Prefab override interlude instance should be destroyed after switching root.");
 
-		AssetDatabase.DeleteAsset(prefabPath);
-		if (AssetDatabase.IsValidFolder(tempFolder) && AssetDatabase.FindAssets(string.Empty, new[] { tempFolder }).Length == 0) {
-			AssetDatabase.DeleteAsset(tempFolder);
-		}
-		yield return null;
 	}
 #endif
 

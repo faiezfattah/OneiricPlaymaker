@@ -18,6 +18,12 @@ EditorBuildSettings:
     path: Assets/OneiricTheater/Tests/TestScene2.unity
     guid: e029183d8cd917e04855b7d2726efce0
   - enabled: 1
+    path: Assets/Scenes/2DCharacterPlayground.unity
+    guid: 5ed62ff5eec092092831edf627a2bd25
+  - enabled: 1
+    path: Assets/Scenes/2DCharacterPlayground2.unity
+    guid: cc248d160413804e08236777231c8c08
+  - enabled: 1
     path: Assets/OneiricTheater/Tests/TestScene4.unity
     guid: b3c248f3a4dbbc61aaea6c31d01166fa
   - enabled: 1

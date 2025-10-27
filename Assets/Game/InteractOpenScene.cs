@@ -4,8 +4,9 @@ using UnityEngine;
 
 namespace Game {
     public class InteractOpenScene : MonoBehaviour, IInteractable {
+        public string sceneKey;
         public void Interact() {
-            Theater.SwitchRoot("Scene2");
+            Theater.SwitchRoot(sceneKey);
         }
     }
 }
