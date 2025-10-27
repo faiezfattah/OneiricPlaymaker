@@ -14,5 +14,8 @@ namespace Oneiric.Theater {
         public override void OnLoading(float progress) {
             Debug.Log($"[{name}] " + $"Interlude Loading... {progress * 100f}%");
         }
+        public void OnDestroy() {
+            Debug.Log($"[{name}] " + "Interlude Destroyed");
+        }
     }
 }

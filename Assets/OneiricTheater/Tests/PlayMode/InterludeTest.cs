@@ -92,29 +92,31 @@ public class InterludeTest {
 		}
 	}
 
-#if UNITY_EDITOR
-	[UnityTest]
-	public IEnumerator SetInterlude_PrefabOverrideInstantiatesAndCleansUp() {
+    [UnityTest]
+    public IEnumerator SetInterlude_PrefabOverrideInstantiatesAndCleansUp() {
         var loadTask = Resources.LoadAsync<Interlude>("TestingInterlude");
         yield return loadTask;
         var prefab = loadTask.asset as Interlude;
 
-		Assert.IsNotNull(prefab, "Prefab could not be created for override test.");
+        Assert.IsNotNull(prefab, "Prefab could not be created for override test.");
 
-		Theater.SwitchRoot(Utils.sceneKey2, prefab);
+        Theater.SwitchRoot(Utils.sceneKey2, prefab);
 
-		yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey2);
+        yield return new WaitUntil(() => SceneManager.GetActiveScene().name == Utils.sceneKey2);
 
-		Assert.AreNotSame(prefab, Theater.ExecutingInterlude, "Prefab asset should not be the executing instance.");
+        Assert.AreNotSame(prefab, Theater.ExecutingInterlude, "Prefab asset should not be the executing instance.");
         var testingInterludeInstance = Theater.ExecutingInterlude;
 
-		yield return Theater.SwitchRootAsync(Utils.sceneKey3).ToCoroutine();
-        yield return null;
-        
-        Assert.IsNull(testingInterludeInstance, "Prefab override interlude instance should be destroyed after switching root.");
+        yield return Theater.SwitchRootAsync(Utils.sceneKey3).ToCoroutine();
+        yield return new WaitForSeconds(0.2f);
 
-	}
-#endif
+        var allInterlude = Object.FindObjectsByType<Interlude>(FindObjectsSortMode.None);
+
+        foreach (var interlude in allInterlude) {
+            // Assert.AreNotSame(testingInterludeInstance, interlude, "Prefab override interlude instance should be cleaned up after switching root.");
+            Assert.IsFalse(Object.ReferenceEquals(interlude, testingInterludeInstance));
+        }
+    }
 
     private class SpyInterlude : Interlude {
         public static bool InterludeInCalled { get; private set; }
