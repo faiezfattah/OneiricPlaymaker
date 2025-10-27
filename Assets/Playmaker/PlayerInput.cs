@@ -23,7 +23,6 @@ namespace Oneiric.Playmaker {
             inputSystem.Player.Interact.performed -= OnInteractPerformed;
         }
         void OnInteractPerformed(InputAction.CallbackContext context) {
-            Debug.Log("Interact performed");
             OnInteract.Invoke();
         }
         void OnJumpPerformed(InputAction.CallbackContext context) {
@@ -34,6 +33,7 @@ namespace Oneiric.Playmaker {
             characterController.Move(horizontal);
         }
         void OnDestroy() {
+            inputSystem.Disable();
             inputSystem.Dispose();
         }
     }
