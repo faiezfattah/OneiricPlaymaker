@@ -6,16 +6,19 @@ namespace Oneiric.Moment {
         public Moment moment;
 
         [ContextMenu("Run Set")]
-        public async UniTask RunSet() {
-            await using var set = Instantiate(moment);
-            set.transform.parent = transform;
+        public async UniTask RunSetAsync() {
+            var set = Instantiate(moment, transform);
             
             await set.InitializeAsync();
 
-            await set.RunSet();
+            await set.RunSetAsync();
+
+            await set.DisposeAsync();
             
             Destroy(set.gameObject);
         }
-
+        public void RunSet() {
+            RunSetAsync().Forget();
+        }
     }
 }
