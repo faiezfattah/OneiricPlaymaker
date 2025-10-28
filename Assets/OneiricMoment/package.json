@@ -1,0 +1,14 @@
+{
+  "name": "com.oneiric.moment",
+  "version": "0.1",
+  "displayName": "Oneiric Moment",
+  "description": "A package for simplify ingame events and cutscene",
+  "dependencies": {
+    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask"
+ },
+  "author": {
+    "name": "Oneiric",
+    "email": "faiezfattah2005@gmail.com"
+  }
+}
+

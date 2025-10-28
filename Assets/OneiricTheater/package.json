@@ -1,0 +1,14 @@
+{
+  "name": "com.oneiric.theater",
+  "version": "0.1",
+  "displayName": "Oneiric Theater",
+  "description": "A package for simplify scene loading, switching, and management",
+  "dependencies": {
+    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask"
+ },
+  "author": {
+    "name": "Oneiric",
+    "email": "faiezfattah2005@gmail.com"
+  }
+}
+
