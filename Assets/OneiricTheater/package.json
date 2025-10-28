@@ -1,6 +1,6 @@
 {
   "name": "com.oneiric.theater",
-  "version": "0.1",
+  "version": "0.1.0",
   "displayName": "Oneiric Theater",
   "description": "A package for simplify scene loading, switching, and management",
   "dependencies": {

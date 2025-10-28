@@ -1,6 +1,6 @@
 {
   "name": "com.oneiric.moment",
-  "version": "0.1",
+  "version": "0.1.0",
   "displayName": "Oneiric Moment",
   "description": "A package for simplify ingame events and cutscene",
   "dependencies": {

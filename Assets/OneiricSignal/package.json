@@ -1,6 +1,6 @@
 {
   "name": "com.oneiric.signal",
-  "version": "0.1",
+  "version": "0.1.0",
   "displayName": "Oneiric Signal",
   "description": "An event signaling package",
   "dependencies": {
