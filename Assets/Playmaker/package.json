@@ -1,0 +1,17 @@
+{
+  "name": "com.oneiric.playmaker",
+  "version": "0.1.0",
+  "displayName": "Oneiric Playmaker",
+  "description": "Unity framework to create story driven games",
+  "dependencies": {
+    "com.inspiaaa.unityhfsm": "https://github.com/Inspiaaa/UnityHFSM.git#upm"
+    "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
+    "com.oneiric.theater": "https://github.com/FaiezFattah/OneiricPlaymaker?path=Assets/OneiricTheater",
+    "com.oneiric.moment": "https://github.com/FaiezFattah/OneiricPlaymaker?path=Assets/OneiricMoment",
+    "com.oneiric.signal": "https://github.com/FaiezFattah/OneiricPlaymaker?path=Assets/OneiricSignal",
+  },
+  "author": {
+    "name": "Oneiric",
+    "email": "faiezfattah2005@gmail.com"
+  }
+}
