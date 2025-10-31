@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Oneiirc.Playmaker {
     public class Interactor : MonoBehaviour {
         [SerializeField] float interactRange = 1.5f;
-        public void CastInteract() {
+        public void Interact() {
             var hit = Physics2D.OverlapCircleAll(transform.position, interactRange);
 
             foreach (var collider in hit) {
