@@ -4,6 +4,7 @@ using UnityEngine;
 namespace Oneiirc.Playmaker {
     public class Interactor : MonoBehaviour {
         [SerializeField] float interactRange = 1.5f;
+        [ContextMenu("Interact")]
         public void Interact() {
             var hit = Physics2D.OverlapCircleAll(transform.position, interactRange);
 
@@ -14,6 +15,10 @@ namespace Oneiirc.Playmaker {
                     break;
                 }
             }
+        }
+        public void OnDrawGizmosSelected() {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, interactRange);
         }
     }
 }
