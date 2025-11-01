@@ -1,5 +1,7 @@
 namespace Oneiric.Playmaker.Core {
     public interface IInteractable {
         void Interact();
+        void OnFocus() { }
+        void OnUnfocus() { }
     }
 }

@@ -1,20 +1,59 @@
 using Oneiric.Playmaker.Core;
 using UnityEngine;
 
+#nullable enable
+
 namespace Oneiirc.Playmaker {
     public class Interactor : MonoBehaviour {
         [SerializeField] float interactRange = 1.5f;
+        CircleCollider2D _collider;
+        IInteractable? _currentInteractable;
+
+
         [ContextMenu("Interact")]
         public void Interact() {
+            _currentInteractable?.Interact();
+        }
+        void RecalculateNearest() {
             var hit = Physics2D.OverlapCircleAll(transform.position, interactRange);
+            Collider2D? closestCollider = null;
+            float closestSqrDist = float.MaxValue;
 
             foreach (var collider in hit) {
-                var interactable = collider.GetComponent<IInteractable>();
-                if (interactable != null) {
-                    interactable.Interact();
-                    break;
+                if (collider.TryGetComponent<IInteractable>(out _)) {
+                    float sqrDist = (collider.transform.position - transform.position).sqrMagnitude;
+                    if (sqrDist < closestSqrDist) {
+                        closestSqrDist = sqrDist;
+                        closestCollider = collider;
+                    }
                 }
             }
+            if (closestCollider != null &&
+                closestCollider.TryGetComponent<IInteractable>(out var interactable)) {
+                if (_currentInteractable != interactable) {
+                    _currentInteractable?.OnUnfocus();
+                    _currentInteractable = interactable;
+                    _currentInteractable.OnFocus();
+                }
+            } else {
+                _currentInteractable?.OnUnfocus();
+                _currentInteractable = null;
+            }
+        }
+        void OnTriggerEnter2D(Collider2D collision) {
+            if (collision.TryGetComponent<IInteractable>(out var interactable)) {
+                RecalculateNearest();
+            }
+        }
+        void OnTriggerExit2D(Collider2D collision) {
+            if (collision.TryGetComponent<IInteractable>(out var interactable)) {
+                RecalculateNearest();
+            }
+        }
+        void OnValidate() {
+            _collider = gameObject.AddComponent<CircleCollider2D>();
+            _collider.isTrigger = true;
+            _collider.radius = interactRange;
         }
         public void OnDrawGizmosSelected() {
             Gizmos.color = Color.yellow;
