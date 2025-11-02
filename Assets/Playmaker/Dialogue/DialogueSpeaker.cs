@@ -12,13 +12,14 @@ namespace Oneiric.Playmaker.Dialogue {
         [SerializeField] GameObject dialogueBubble;
         [SerializeField] TextMeshProUGUI dialogueText;
         [Header("Dialogue Options ")]
-        [SerializeField] GameObject[] optionsBubble;
+        [SerializeField] DialogueOptionButton[] optionsBubble;
         [Header("References")]
         [SerializeField] DialogueRunner dialogueRunner;
         DialogueTextPresenter _textPresenter;
         DialogueOptionPresenter _optionPresenter;
         void OnEnable() {
             _textPresenter = new DialogueTextPresenter(dialogueBubble, dialogueText);
+            var options = GetComponentsInChildren<DialogueOptionButton>(true);
             _optionPresenter = new DialogueOptionPresenter(optionsBubble);
         }
         [ContextMenu("advance")]
