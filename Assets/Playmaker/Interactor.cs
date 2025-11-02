@@ -51,6 +51,12 @@ namespace Oneiirc.Playmaker {
             }
         }
         void OnValidate() {
+            TryGetComponent<CircleCollider2D>(out _collider);
+            if (_collider != null &&
+                _collider.isTrigger &&
+                _collider.radius == interactRange) {
+                return;
+            }
             _collider = gameObject.AddComponent<CircleCollider2D>();
             _collider.isTrigger = true;
             _collider.radius = interactRange;
