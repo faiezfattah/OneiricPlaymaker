@@ -19,7 +19,6 @@ namespace Oneiric.Playmaker.Dialogue {
         DialogueOptionPresenter _optionPresenter;
         void OnEnable() {
             _textPresenter = new DialogueTextPresenter(dialogueBubble, dialogueText);
-            var options = GetComponentsInChildren<DialogueOptionButton>(true);
             _optionPresenter = new DialogueOptionPresenter(optionsBubble);
         }
         [ContextMenu("advance")]
@@ -27,11 +26,15 @@ namespace Oneiric.Playmaker.Dialogue {
             dialogueRunner.RequestNextLine();
         }
         public override YarnTask OnDialogueCompleteAsync() {
-            return LMotion.Create(Vector3.one, Vector3.zero, 0.25f)
+            YarnTask hideDialogueTask = LMotion.Create(Vector3.one, Vector3.zero, 0.25f)
                 .WithEase(Ease.InOutCubic)
                 .BindToLocalScale(dialogueBubble.transform)
                 .ToAwaitable();
-            // return YarnTask.CompletedTask;
+
+            return YarnTask.WhenAll(
+                hideDialogueTask,
+                _optionPresenter.HideAllOptionsAsync()
+            );
         }
 
         public override YarnTask OnDialogueStartedAsync() {

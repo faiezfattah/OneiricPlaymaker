@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
@@ -9,41 +10,80 @@ using Yarn.Unity;
 #nullable enable
 namespace Oneiric.Playmaker.Dialogue {
     public class DialogueOptionPresenter {
-        DialogueOptionButton[] _optionsBubble;
+        readonly DialogueOptionButton[] _optionsBubble;
         public DialogueOptionPresenter(DialogueOptionButton[] optionsBubble) {
             _optionsBubble = optionsBubble;
         }
         public async YarnTask<DialogueOption?> RunOptionsAsync(DialogueOption[] dialogueOptions, CancellationToken cancellationToken) {
-            YarnTaskCompletionSource<DialogueOption?> tcs = new YarnTaskCompletionSource<DialogueOption?>();
-
-            // display
-            List<UniTask> showTasks = new List<UniTask>();
-            for (int i = 0; i < dialogueOptions.Length; i++) {
-                if (_optionsBubble[i] == null) {
-                    Debug.Log("Not enough option bubbles assigned in the DialogueOptionPresenter.");
-                    break;
-                }
-
-                showTasks.Add(
-                    _optionsBubble[i]
-                        .SetText(dialogueOptions[i].Line.TextWithoutCharacterName.Text)
-                        .Show(tcs.TrySetResult)
-                );
+            if (dialogueOptions.Length > _optionsBubble.Length) {
+                Debug.LogWarning("Not enough option bubbles assigned in the DialogueOptionPresenter.");
             }
 
-            await tcs.Task; // wait for result
+            var tcs = new YarnTaskCompletionSource<DialogueOption?>();
 
-            // cleanup
-            List<UniTask> hideTasks = new List<UniTask>();
+            var optionCount = Mathf.Min(dialogueOptions.Length, _optionsBubble.Length);
+
+            List<UniTask> showTasks = new(optionCount);
+            for (int i = 0; i < optionCount; i++) {
+                var optionBubble = _optionsBubble[i];
+                if (optionBubble == null) {
+                    Debug.LogWarning($"Dialogue option bubble at index {i} is missing.");
+                    continue;
+                }
+
+                var option = dialogueOptions[i];
+
+                optionBubble.gameObject.SetActive(true);
+                optionBubble
+                    .SetText(option.Line.TextWithoutCharacterName.Text)
+                    .SetOption(option);
+
+                showTasks.Add(optionBubble.Show(tcs.TrySetResult));
+            }
+
+            for (int i = optionCount; i < _optionsBubble.Length; i++) {
+                var optionBubble = _optionsBubble[i];
+                if (optionBubble == null) {
+                    continue;
+                }
+                optionBubble.gameObject.SetActive(false);
+            }
+
+            if (showTasks.Count > 0) {
+                await UniTask.WhenAll(showTasks);
+            }
+
+            DialogueOption? selectedOption = await tcs.Task;
+            
+            await HideAllOptionsAsyncInternal();
+
+            return selectedOption;
+        }
+
+        public YarnTask HideAllOptionsAsync() {
+            return HideAllOptionsAsyncInternal();
+        }
+
+        async UniTask HideAllOptionsAsyncInternal() {
+            List<UniTask> hideTasks = new List<UniTask>(_optionsBubble.Length);
             foreach (var optionBubble in _optionsBubble) {
-                if (!optionBubble.isActiveAndEnabled) continue;
+                if (optionBubble == null) {
+                    continue;
+                }
+
+                if (!optionBubble.isActiveAndEnabled) {
+                    optionBubble.gameObject.SetActive(false);
+                    continue;
+                }
+
                 hideTasks.Add(optionBubble
                     .Hide()
                     .ContinueWith(() => optionBubble.gameObject.SetActive(false)));
             }
-            await UniTask.WhenAll(hideTasks);
 
-            return await tcs.Task;
+            if (hideTasks.Count > 0) {
+                await UniTask.WhenAll(hideTasks);
+            }
         }
     }
 }
