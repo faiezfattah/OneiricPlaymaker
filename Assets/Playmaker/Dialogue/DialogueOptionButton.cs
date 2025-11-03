@@ -15,14 +15,14 @@ namespace Oneiric.Playmaker.Dialogue {
 
 #nullable enable
         Func<DialogueOption?, bool>? _onClick;
-        DialogueOption? _option;        
-        Button _button;
+        DialogueOption? _option;
+        Button? _button;
         void Awake() {
             _button = GetComponent<Button>();
             _button.onClick.AddListener(InvokeAction);
         }
         void OnDisable() {
-            _button.onClick.RemoveListener(InvokeAction);
+            _button?.onClick.RemoveListener(InvokeAction);
         }
         void InvokeAction() {
             _onClick?.Invoke(_option);

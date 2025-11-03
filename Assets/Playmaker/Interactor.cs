@@ -1,14 +1,13 @@
 using Oneiric.Playmaker.Core;
 using UnityEngine;
 
-#nullable enable
 
 namespace Oneiirc.Playmaker {
     public class Interactor : MonoBehaviour {
         [SerializeField] float interactRange = 1.5f;
         CircleCollider2D _collider;
+#nullable enable
         IInteractable? _currentInteractable;
-
 
         [ContextMenu("Interact")]
         public void Interact() {
