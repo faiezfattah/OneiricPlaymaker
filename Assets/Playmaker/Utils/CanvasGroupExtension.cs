@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Oneiric.Theater {
+namespace Oneiric.Playmaker.Utils {
     public static class CanvasGroupExtension {
         public static void Show(this CanvasGroup canvasGroup) {
             canvasGroup.alpha = 1;
