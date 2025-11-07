@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using Cysharp.Threading.Tasks;
 using NUnit.Framework;
-using Oneiric.Theater;
+using Oneiric.TheaterModule;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public partial class TheaterSingleton : MonoBehaviour {
         [SerializeField] Interlude fallbackInterludeInstance;
         internal InterludeManager interludeManager;

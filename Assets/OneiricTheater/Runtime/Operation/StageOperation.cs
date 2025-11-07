@@ -2,7 +2,7 @@ using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public class AsyncOperationAdapter : IStageOperation {
         public bool IsDone => asyncOperation.isDone;
         public float Progress => asyncOperation.progress;

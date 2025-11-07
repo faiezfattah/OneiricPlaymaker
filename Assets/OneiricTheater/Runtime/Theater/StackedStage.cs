@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public class StackedStage {
         Stack<Stage> _stackedStages = new();
         public int Count => _stackedStages.Count;

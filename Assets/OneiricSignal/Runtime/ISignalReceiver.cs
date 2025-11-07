@@ -1,4 +1,4 @@
-namespace Oneiric.Signal {
+namespace Oneiric.SignalModule {
     public interface ISignalReceiver<T> where T : ISignal {
         void OnSignal(in T signal);
     }

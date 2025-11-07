@@ -1,7 +1,7 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public class InterludeExample2 : Interlude {
         public override UniTask InterludeIn() {
             Debug.Log("[Interlude 2] Interlude In");

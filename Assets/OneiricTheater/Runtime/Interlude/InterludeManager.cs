@@ -8,7 +8,7 @@ using UnityEngine;
 
 #nullable enable
 
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public class InterludeManager {
         Transform parent;
         Interlude _fallbackInterludeInstance;

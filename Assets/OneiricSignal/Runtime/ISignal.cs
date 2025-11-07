@@ -1,4 +1,4 @@
-namespace Oneiric.Signal {
+namespace Oneiric.SignalModule {
     public interface ISignal { }
 
 }

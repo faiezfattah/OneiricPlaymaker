@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Oneiric.Signal {
+namespace Oneiric.SignalModule {
     public struct Channel<T> : IDisposable where T : ISignal {
         Signal.SignalHandler<T> _handler;
         bool _isDisposed;
@@ -10,6 +10,10 @@ namespace Oneiric.Signal {
             _isDisposed = false;
         }
         public ChannelBundle Listen<S>(Signal.SignalHandler<S> handler) where S : ISignal {
+            var listener = Signal.Listen(handler);
+            return new ChannelBundle().Add(this).Add(listener);
+        }
+        public ChannelBundle Listen<S>(ISignalReceiver<S> handler) where S : ISignal {
             var listener = Signal.Listen(handler);
             return new ChannelBundle().Add(this).Add(listener);
         }

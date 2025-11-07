@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Linq;
 
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public class AdditiveStage {
         List<Stage> _loadedAdditiveStage = new();
         IStageLoader _loader = new SceneManagerLoader();

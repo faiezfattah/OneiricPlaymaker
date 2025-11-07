@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     /// <summary>
     /// A Stage represents a loaded scene in the Theater system.
     /// It can contain multiple Sets

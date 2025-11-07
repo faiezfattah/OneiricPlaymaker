@@ -3,7 +3,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public partial class TheaterSingleton : MonoBehaviour {
         internal AdditiveStage additiveStage = new();
         internal StackedStage _loadedStackedStage = new();

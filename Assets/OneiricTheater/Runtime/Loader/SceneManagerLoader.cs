@@ -1,6 +1,6 @@
 using UnityEngine.SceneManagement;
 
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public class SceneManagerLoader : IStageLoader {
         public IStageOperation LoadStage(string key) {
             var asyncOp = SceneManager.LoadSceneAsync(key);

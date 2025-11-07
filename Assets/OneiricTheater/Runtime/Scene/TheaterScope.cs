@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public struct TheaterScope {
         public List<Stage> stagesToLoad;
         public Stage rootStage;

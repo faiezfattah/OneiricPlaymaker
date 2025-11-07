@@ -1,7 +1,7 @@
 using System.Collections;
 using Cysharp.Threading.Tasks;
 
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public static class Theater {
         #region multi stage API
         public static Stage[] LoadedAdditiveStages => TheaterSingleton.Instance.additiveStage.GetAllLoadedStages();

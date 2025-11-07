@@ -1,5 +1,5 @@
 using Oneiric.Playmaker.Core;
-using Oneiric.Theater;
+using Oneiric.TheaterModule;
 using UnityEngine;
 
 namespace Game {

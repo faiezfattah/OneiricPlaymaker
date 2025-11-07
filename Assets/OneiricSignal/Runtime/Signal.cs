@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Oneiric.Signal {
+namespace Oneiric.SignalModule {
     public static class Signal {
         public static Dictionary<Type, List<Delegate>> listeners = new Dictionary<Type, List<Delegate>>();
         public static Dictionary<Type, List<ISignalReceiver>> receivers = new Dictionary<Type, List<ISignalReceiver>>();

@@ -2,7 +2,7 @@ using Oneiric.Playmaker.Core;
 using UnityEngine;
 
 
-namespace Oneiirc.Playmaker {
+namespace Oneiric.Playmaker {
     public class Interactor : MonoBehaviour {
         [SerializeField] float interactRange = 1.5f;
         CircleCollider2D _collider;

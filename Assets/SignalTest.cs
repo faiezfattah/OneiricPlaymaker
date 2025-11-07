@@ -1,5 +1,5 @@
 using System;
-using Oneiric.Signal;
+using Oneiric.SignalModule;
 using UnityEngine;
 
 public struct TestSignal : ISignal {

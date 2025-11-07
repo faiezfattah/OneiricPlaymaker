@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Oneiric.Signal {
+namespace Oneiric.SignalModule {
     public class ChannelBundle : IDisposable {
         List<IDisposable> _subcription;
         bool _isDisposed;

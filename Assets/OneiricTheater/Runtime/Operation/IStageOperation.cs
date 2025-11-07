@@ -1,7 +1,7 @@
 using System;
 using Cysharp.Threading.Tasks;
 
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public interface IStageOperation {
         public bool IsDone { get; }
         public float Progress { get; }

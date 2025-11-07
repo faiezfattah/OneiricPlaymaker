@@ -1,4 +1,4 @@
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public enum TheaterResultCode {
         Success,
         StageNotFound,

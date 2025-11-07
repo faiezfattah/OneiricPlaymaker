@@ -14,5 +14,11 @@ namespace Oneiric.Playmaker.Utils {
         public static void Disable(this Renderer renderer) {
             renderer.enabled = false;
         }
+        public static void Enable(this GameObject gameObject) {
+            gameObject.SetActive(true);
+        }
+        public static void Disable(this GameObject gameObject) {
+            gameObject.SetActive(false);
+        }
     }
 }

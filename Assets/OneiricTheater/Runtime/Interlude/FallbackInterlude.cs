@@ -1,7 +1,7 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public class FallbackInterlude : Interlude {
         [SerializeField]
         public Image coverImage;

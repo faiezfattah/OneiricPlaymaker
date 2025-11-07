@@ -1,4 +1,4 @@
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public struct TheaterResult {
         public TheaterResultCode code { get; private set; }
         public TheaterResult(TheaterResultCode code = TheaterResultCode.Success) {

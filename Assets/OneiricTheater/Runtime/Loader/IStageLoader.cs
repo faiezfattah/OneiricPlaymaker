@@ -1,4 +1,4 @@
-namespace Oneiric.Theater {
+namespace Oneiric.TheaterModule {
     public interface IStageLoader {
         public IStageOperation LoadStage(string key);
         public IStageOperation UnloadStage(string key);

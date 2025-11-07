@@ -1,5 +1,5 @@
 using Cysharp.Threading.Tasks;
-using Oneiric.Theater;
+using Oneiric.TheaterModule;
 using UnityEngine;
 
 public class SceneTest : MonoBehaviour {
