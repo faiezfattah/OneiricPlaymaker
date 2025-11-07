@@ -2,11 +2,17 @@ using UnityEngine;
 
 namespace Oneiric.Playmaker.Utils {
     public static class BehaviourExtension {
-        public static void Enable(this UnityEngine.Object behaviour) {
-            ((Behaviour)behaviour).enabled = true;
+        public static void Enable(this Behaviour behaviour) {
+            behaviour.enabled = true;
         }
-        public static void Disable(this UnityEngine.Object behaviour) {
-            ((Behaviour)behaviour).enabled = false;
+        public static void Disable(this Behaviour behaviour) {
+            behaviour.enabled = false;
+        }
+        public static void Enable(this Renderer renderer) {
+            renderer.enabled = true;
+        }
+        public static void Disable(this Renderer renderer) {
+            renderer.enabled = false;
         }
     }
 }

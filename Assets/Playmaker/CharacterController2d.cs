@@ -49,10 +49,20 @@ namespace Oneiric.Playmaker {
         public void Jump() {
             mainFsm.Trigger(CharacterEvent.JumpInput);
         }
-        void OnCollisionEnter2D(Collision2D collision) {;
+        void OnCollisionEnter2D(Collision2D collision) {
+            ;
             if (collision.collider.CompareTag("Ground")) {
                 mainFsm.Trigger(CharacterEvent.Landed);
             }
         }
+#if UNITY_EDITOR
+        [ContextMenu("Ground Player")]
+        public void GroundPlayer() {
+            var hit = Physics2D.Raycast(transform.position, Vector2.down, 1000f, LayerMask.GetMask("Ground"));
+            if (hit.collider != null) {
+                transform.position = hit.point + Vector2.up * GetComponent<Collider2D>().bounds.extents.y;
+            }
+        }
+#endif
     }
 }
