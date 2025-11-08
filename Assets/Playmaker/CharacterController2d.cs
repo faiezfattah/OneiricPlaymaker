@@ -39,9 +39,14 @@ namespace Oneiric.Playmaker {
             mainFsm.OnLogic();
             context.isGrounded = IsGrounded();
         }
-
+        void Update() {
+            context.animator.SetFloat(context.animationKeys.float_HorizontalSpeed, Mathf.Abs(context.moveInputHorizontal));
+            context.animator.SetFloat(context.animationKeys.float_VerticalSpeed, context.rigidbody2D.linearVelocityY);
+            context.animator.SetBool(context.animationKeys.bool_IsLeftFacing, context.moveInputHorizontal < 0);
+        }
         public void Move(float horizontal) {
             context.moveInputHorizontal = horizontal;
+            context.spriteRenderer.flipX = horizontal > 0;
 
             mainFsm.Trigger(CharacterEvent.MoveInputChange);
         }
