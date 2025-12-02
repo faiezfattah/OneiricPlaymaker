@@ -3,16 +3,19 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+#nullable enable
 namespace Oneiric.TheaterModule {
     public partial class TheaterSingleton : MonoBehaviour {
         internal AdditiveStage additiveStage = new();
         internal StackedStage _loadedStackedStage = new();
         internal Stage _currentRoot;
+        internal TheaterContext? _currentCtx { get; private set; }
 
-        internal async UniTask SwitchRootInternal(string key) {
-            if (_currentRoot != null && _currentRoot.key == key) {
-                return;
-            }
+        internal async UniTask SwitchRootInternal(string key, TheaterContext? ctx = null) {
+            if (_currentRoot != null && _currentRoot.key == key) return;
+            
+            _currentCtx = ctx;
+
             await additiveStage.UnloadAll();
             await UnloadAllStackedStages();
 
@@ -30,18 +33,10 @@ namespace Oneiric.TheaterModule {
             _currentRoot = new Stage(key);
             return;
         }
-        internal async UniTask OpenTheaterInternal(TheaterScope scope) {
-            await additiveStage.UnloadAll();
-            await UnloadAllStackedStages();
+        internal async UniTask SwitchTheaterInternal(TheaterContext ctx) {
+            _currentCtx = ctx;
 
-            var process = 0f;
-            int processCount = scope.stagesToLoad.Count + 1;
-
-            await SwitchRootInternal(scope.rootStage.key);
-            var progress = Progress.Create<float>((value) => process = value / processCount);
-
-            var task = additiveStage.LoadAdditiveStageAsync(scope.stagesToLoad.Select(s => s.key).ToArray());
-            await task.WaitAsync(progress);
+            await SwitchRootInternal(_currentCtx.Root.key, ctx);
         }
         internal async UniTask UnloadAllStackedStages() {
             while (_loadedStackedStage.Count > 0) {

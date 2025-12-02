@@ -1,6 +1,6 @@
-using System.Collections;
 using Cysharp.Threading.Tasks;
 
+#nullable enable
 namespace Oneiric.TheaterModule {
     public static class Theater {
         #region multi stage API
@@ -16,6 +16,9 @@ namespace Oneiric.TheaterModule {
         public static UniTask UnloadAllAdditiveStages() => TheaterSingleton.Instance.additiveStage.UnloadAll();
         #endregion
 
+        public static TheaterContext? CurrentContext => TheaterSingleton.Instance._currentCtx;
+        public static ITheaterContextBuilderOption Root(string key) => new TheaterContext(new Stage(key));
+        
         #region single or root scene API
         public static Stage CurrentRoot => TheaterSingleton.Instance._currentRoot;
         /// <summary>
