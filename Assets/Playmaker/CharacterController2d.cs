@@ -42,11 +42,24 @@ namespace Oneiric.Playmaker {
         void Update() {
             context.animator.SetFloat(context.animationKeys.float_HorizontalSpeed, Mathf.Abs(context.moveInputHorizontal));
             context.animator.SetFloat(context.animationKeys.float_VerticalSpeed, context.rigidbody2D.linearVelocityY);
-            context.animator.SetBool(context.animationKeys.bool_IsLeftFacing, context.moveInputHorizontal < 0);
+            // switch (context.moveInputHorizontal) {
+            //     case < 0:
+            //         context.animator.SetBool(context.animationKeys.bool_IsLeftFacing, true);
+            //         break;
+            //     case > 0:
+            //         context.animator.SetBool(context.animationKeys.bool_IsLeftFacing, false);
+            //         break;
+            //     // case 0: no change
+            // }
+            
         }
         public void Move(float horizontal) {
             context.moveInputHorizontal = horizontal;
-            context.spriteRenderer.flipX = horizontal > 0;
+            context.spriteRenderer.flipX = horizontal switch {
+                > 0 => true,
+                < 0 => false,
+                _ => context.spriteRenderer.flipX
+            };
 
             mainFsm.Trigger(CharacterEvent.MoveInputChange);
         }
