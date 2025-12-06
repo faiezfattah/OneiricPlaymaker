@@ -1,3 +1,5 @@
+using System.Linq;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityHFSM;
 
@@ -12,7 +14,7 @@ namespace Oneiric.Playmaker {
         void OnEnable() {
             mainFsm = new StateMachine<CharacterState, CharacterEvent>();
             context.mainFsm = mainFsm;
-            
+
             var groundedFsm = new GroundedStateMachine(context);
             var airborneFsm = new AirborneStateMachine(context);
 
@@ -24,7 +26,7 @@ namespace Oneiric.Playmaker {
                 from: CharacterState.Grounded,
                 to: CharacterState.Airborne,
                 condition: s => context.isGrounded);
-            
+
             mainFsm.AddTriggerTransition(
                 trigger: CharacterEvent.Landed,
                 from: CharacterState.Airborne,
@@ -51,7 +53,10 @@ namespace Oneiric.Playmaker {
             //         break;
             //     // case 0: no change
             // }
-            
+
+        }
+        public void TriggerAnimation(string triggerName) {
+            context.animator.SetTrigger(triggerName);
         }
         public void Move(float horizontal) {
             context.moveInputHorizontal = horizontal;
