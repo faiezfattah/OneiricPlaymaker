@@ -1,5 +1,4 @@
 using System.Threading;
-using Cysharp.Threading.Tasks;
 using LitMotion.Extensions;
 using LitMotion;
 using TMPro;
@@ -12,21 +11,26 @@ namespace Oneiric.Playmaker.Dialogue {
         [SerializeField] GameObject dialogueBubble;
         [SerializeField] TextMeshProUGUI dialogueText;
         [Header("Dialogue Options ")]
+        [SerializeField] float animationDuration = 0.25f;
         [SerializeField] DialogueOptionButton[] optionsBubble;
         [Header("References")]
         [SerializeField] DialogueRunner dialogueRunner;
         DialogueTextPresenter _textPresenter;
         DialogueOptionPresenter _optionPresenter;
+        float _initialScale;
         void OnEnable() {
             _textPresenter = new DialogueTextPresenter(dialogueBubble, dialogueText);
             _optionPresenter = new DialogueOptionPresenter(optionsBubble);
+
+            _initialScale = dialogueBubble.transform.localScale.x;
+            dialogueBubble.transform.localScale = Vector3.zero;
         }
         [ContextMenu("advance")]
         public void Advance() {
             dialogueRunner.RequestNextLine();
         }
         public override YarnTask OnDialogueCompleteAsync() {
-            YarnTask hideDialogueTask = LMotion.Create(Vector3.one, Vector3.zero, 0.25f)
+            YarnTask hideDialogueTask = LMotion.Create(Vector3.one * _initialScale, Vector3.zero, animationDuration)
                 .WithEase(Ease.InOutCubic)
                 .BindToLocalScale(dialogueBubble.transform)
                 .ToAwaitable();
@@ -38,7 +42,7 @@ namespace Oneiric.Playmaker.Dialogue {
         }
 
         public override YarnTask OnDialogueStartedAsync() {
-            return LMotion.Create(Vector3.zero, Vector3.one, 0.25f)
+            return LMotion.Create(Vector3.zero, Vector3.one * _initialScale, animationDuration)
                 .WithEase(Ease.InOutCubic)
                 .BindToLocalScale(dialogueBubble.transform)
                 .ToAwaitable();
