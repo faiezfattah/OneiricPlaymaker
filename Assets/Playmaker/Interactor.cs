@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace Oneiric.Playmaker {
     public class Interactor : MonoBehaviour {
+        // todo: remove this. 
+        // quick patch for DuniaSiMeng
+        public static bool IsEnabled;
         [SerializeField] float interactRange = 1.5f;
         CircleCollider2D _collider;
 #nullable enable
@@ -11,6 +14,7 @@ namespace Oneiric.Playmaker {
 
         [ContextMenu("Interact")]
         public void Interact() {
+            if (!IsEnabled) return;
             _currentInteractable?.Interact();
         }
         void RecalculateNearest() {
