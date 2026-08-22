@@ -1,6 +1,5 @@
 using System;
 using Cysharp.Threading.Tasks;
-using Oneiric.Sense.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,8 +10,6 @@ namespace Oneiric.Playmaker.Dialogue
     public class DialogueOptionButton : MonoBehaviour
     {
         [SerializeField] TextMeshProUGUI optionText;
-        [SerializeField] SenseGroup showSense;
-        [SerializeField] SenseGroup hideSense;
 
 
 #nullable enable
@@ -50,12 +47,13 @@ namespace Oneiric.Playmaker.Dialogue
         public UniTask Show(Func<DialogueOption?, bool> onClick)
         {
             _onClick = onClick;
-            showSense.Execute().Forget();
+            // showSense.Execute().Forget();
             return UniTask.CompletedTask;
         }
         public UniTask Hide()
         {
-            return hideSense.Execute();
+            return UniTask.CompletedTask;
+            // return hideSense.Execute();
         }
     }
 }
