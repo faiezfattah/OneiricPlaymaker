@@ -1,0 +1,11 @@
+﻿title: First
+background: horray
+transition: dissolve
+---
+fafa: hello world!
+<<bg_set sunrise>>
+
+fafa: hello world!
+<<bg_set sunrise>>
+<<mmt_play "MMT_demo_bika">>
+===

@@ -53,8 +53,18 @@ namespace Oneiric.Playmaker.Dialogue {
             await _textPresenter.RunLineAsync(line, token);
         }
 
-        public override YarnTask<DialogueOption> RunOptionsAsync(DialogueOption[] dialogueOptions, CancellationToken cancellationToken) {
-            return _optionPresenter.RunOptionsAsync(dialogueOptions, cancellationToken);
+        public override YarnTask<DialogueOption?> RunOptionsAsync(DialogueOption[] dialogueOptions, LineCancellationToken cancellationToken) {
+            return _optionPresenter.RunOptionsAsync(dialogueOptions, cancellationToken.HurryUpToken);
+        }
+        
+        public override void OnNodeEnter(string nodeName) {
+            dialogueRunner.Stop();
+            
+            var headers = dialogueRunner.Dialogue.GetHeaders(nodeName);
+            var location = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "location");
+            var transition = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "transition");
+
+            dialogueRunner.StartDialogue(nodeName);
         }
     }
 }
