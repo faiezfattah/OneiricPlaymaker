@@ -16,15 +16,10 @@ using Oneiric.TheaterModule;
 
 namespace Oneiric.Yarnball {
     public struct TransitionInfo {
-        public TransitionType? TransitionType;
+        public string? Transition;
         public string? Background;
         public float Duration;
         public string? Layout;
-    }
-    public enum TransitionType {
-        Immediate,
-        Dissolve,
-        CrossFade,
     }
     public class YarnballRunner : DialoguePresenterBase {
         public DialogueRunner dialogueRunner;
@@ -34,6 +29,7 @@ namespace Oneiric.Yarnball {
         public List<DialoguePresenterBase> DialoguePresenters = new();
         public List<DialogueBox> DialogueBoxes = new(); // new api use this in favor of DialoguePresenterBase later
         [Inject] BackgroundManager _bg;
+        [Inject] InterludeManager _interlude;
         // Conceptual flow for a headless UI evaluator
         public override async YarnTask OnDialogueStartedAsync() {
             if (_transitionCompletionSource != null) await _transitionCompletionSource.Task;
@@ -122,19 +118,16 @@ namespace Oneiric.Yarnball {
             foreach (var presenter in DialoguePresenters)
                 presenter.OnNodeEnter(nodeName);
 
-            var transitionType = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "transition");
+            var transition = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "transition");
             var background = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "background");
             var duration = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "duration");
             var layout = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "layout");
 
             if (string.IsNullOrEmpty(background)) return;       // no need to transition if no background is specified
 
-            var transitionTypeEnum = Enum.TryParse<TransitionType>(transitionType, out var parsedType)
-                ? parsedType
-                : TransitionType.Immediate;
 
             var transitionInfo = new TransitionInfo {
-                TransitionType = transitionTypeEnum,
+                Transition = transition,
                 Background = background,
                 Duration = duration != null ? float.Parse(duration) : 0.5f,
                 Layout = layout,
@@ -155,12 +148,18 @@ namespace Oneiric.Yarnball {
             _transitionCompletionSource = new();
 
             // run transition
-            await UniTask.WhenAll(
-                transitionInfo.Background != null ? _bg.SetBackground(transitionInfo.Background) : UniTask.CompletedTask
-            );
+            if (transitionInfo.Transition != null) {
+                await _interlude.Begin(transitionInfo.Transition);    // TODO: make interlude accept duration
+            }
+
+            if (transitionInfo.Background != null) {
+                await _bg.SetBackground(transitionInfo.Background);
+            }
+            
+            await _interlude.End();
+            
             await UniTask.NextFrame();
-            await UniTask.Delay(TimeSpan.FromSeconds(transitionInfo.Duration));
-            Debug.Log($"Running transition: {transitionInfo.TransitionType} for {transitionInfo.Background}");
+            Debug.Log($"Running transition: {transitionInfo.Transition} for {transitionInfo.Background}");
 
             _transitionCompletionSource.TrySetResult();
             _transitionCompletionSource = null;

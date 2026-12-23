@@ -1,6 +1,19 @@
 ﻿title: First
 background: first_layout.prefab
 ---
+Hello all #box:1
+<<jump First_2>>
+===
+title: First_2
+background: sunrise.jpg
+transition: default
+---
+now we are here!
+===
+title: Bika
+background: first_layout.prefab
+transition: default
+---
 holding a quiet bouquet for the one his hearth awaits,                          #box:1
 caught in a sudden bloom of surprise when his eyes find him first.              #box:2
 blushing, knowing he likes him                                                  #box:3
@@ -8,12 +21,12 @@ bika 2026                                                                       
 ===
 title: Second
 background: sunrise
-transition: dissolve
-duration: 3
+transition: default
+duration: 1
 ---
-It was a damp evening. The bird chirps between the trees as its trembles in the cold.. Golden rays pierce through the window. #box:1
-Sat behind the window was a boy, sitting by himself. His legs trembling with each passerby. The server came, #box:2
-“welcome! What can I get you?” #box:3
+It was a damp evening. The bird chirps between the trees as its trembles in the cold.. Golden rays pierce through the window.
+Sat behind the window was a boy, sitting by himself. His legs trembling with each passerby. The server came,
+“welcome! What can I get you?”
 -> Can I get a cup of tea?
 -> I’ll take the coffee black hold the sugar
 -> i’m waiting for my date

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f2f1dbc92595c544bb1d9fd9e154113, type: 3}
+  m_Name: InterludeDefinition
+  m_EditorClassIdentifier: OneiricTheater::Oneiric.TheaterModule.InterludeDefinition
+  InterludeEntries:
+  - Key: default
+    Interlude: {fileID: 518278018840483696, guid: 772518ec8f58eba9eae4715a44c872b4, type: 3}
+  - Key: progress
+    Interlude: {fileID: -1831669167186474263, guid: e03bfa0968cb1aeaea96ad6de3a81490, type: 3}

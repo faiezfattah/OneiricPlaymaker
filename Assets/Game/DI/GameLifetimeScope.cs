@@ -5,6 +5,7 @@ using Yarn.Unity;
 using Oneiric.Yarnball;
 using Oneiric.Moment;
 using Yarn;
+using Oneiric.TheaterModule;
 
 public class GameLifetimeScope : LifetimeScope {
     [SerializeField] DialogueRunner _dialogueRunner;
@@ -23,7 +24,8 @@ public class GameLifetimeScope : LifetimeScope {
         b.RegisterComponentInHierarchy<YarnballRunner>();
         b.RegisterComponentInNewPrefab<BackgroundManager>(_backgroundManager, Lifetime.Scoped)
             .UnderTransform(_canvas.transform);
-            
+
+        b.RegisterComponentInHierarchy<InterludeManager>();
 
         // b.Register<BackgroundAssetProvider>(Lifetime.Scoped);
         // b.Register<LayoutAssetProvider>(Lifetime.Scoped);

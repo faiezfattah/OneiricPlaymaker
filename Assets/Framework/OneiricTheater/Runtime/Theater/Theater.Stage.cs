@@ -19,16 +19,16 @@ namespace Oneiric.TheaterModule {
             await additiveStage.UnloadAll();
             await UnloadAllStackedStages();
 
-            await interludeManager.AnimateInInterlude();
+            var handle = await interludeManager.Begin("default");
 
             var task = SceneManager.LoadSceneAsync(key, LoadSceneMode.Single);
             while (!task.isDone) {
-                interludeManager.OnLoadingInterlude(task.progress);
+                handle.SetProgress(task.progress);
                 await UniTask.Yield();
             }
 
             SceneManager.SetActiveScene(SceneManager.GetSceneByName(key));
-            await interludeManager.AnimateOutInterlude();
+            await interludeManager.End();
 
             _currentRoot = new Stage(key);
             return;

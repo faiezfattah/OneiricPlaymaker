@@ -30,16 +30,15 @@ namespace Oneiric.TheaterModule {
             return TheaterSingleton.Instance;
         }
         public static void SwitchRoot(string key, Interlude interlude) {
-            TheaterSingleton.Instance.interludeManager.SetInterlude(interlude);
+            // TheaterSingleton.Instance.interludeManager.SetInterlude(interlude);
             TheaterSingleton.Instance.SwitchRootInternal(key).Forget();
         }
         public static async UniTask SwitchRootAsync(string key, Interlude interlude) {
-            TheaterSingleton.Instance.interludeManager.SetInterlude(interlude);
+            // TheaterSingleton.Instance.interludeManager.SetInterlude(interlude);
             await TheaterSingleton.Instance.SwitchRootInternal(key);
         }
-        public static void SetInterlude(Interlude interlude) => TheaterSingleton.Instance.interludeManager.SetInterlude(interlude);
         public static UniTask SwitchRootAsync(string key) => TheaterSingleton.Instance.SwitchRootInternal(key);
-        public static Interlude ExecutingInterlude => TheaterSingleton.Instance.interludeManager.GetInterlude();
+        public static Interlude ExecutingInterlude => TheaterSingleton.Instance.interludeManager.GetCurrent();
         #endregion
     }
 }
