@@ -1,0 +1,12 @@
+title: FirstMeet
+---
+Fafa: hello im fafa! nice to meet you
+Kai: Hii kai!
+Fafa: omg we should kiss
+<<jump TheyKiss>>
+===
+title: TheyKiss
+---
+Kai: mmmhhmhm
+Fafa: thats kinda gay dude
+===

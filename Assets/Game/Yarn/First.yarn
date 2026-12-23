@@ -1,11 +1,27 @@
 ﻿title: First
-background: horray
-transition: dissolve
+background: white_grid
 ---
-fafa: hello world!
-<<bg_set sunrise>>
+It was a damp evening. The bird chirps between the trees as its trembles in the cold.. Golden rays pierce through the window.
+Sat behind the window was a boy, sitting by himself. His legs trembling with each passerby. The server came,
+“welcome! What can I get you?”
+-> Can I get a cup of tea?
+-> I’ll take the coffee black hold the sugar
+-> i’m waiting for my date
+===
 
-fafa: hello world!
-<<bg_set sunrise>>
-<<mmt_play "MMT_demo_bika">>
+title: Second
+background: sunrise
+transition: dissolve
+duration: 3
+---
+Fafa: hello again!
+===
+
+title: CutsceneDialogue
+---
+<<bg_set_prefab "prefab_demo">>
+Once again, he surprised himself. #box:0
+He isn't the brightest, yes. #box:1
+But he's kind, he's a good person to be around #box:2
+- Bika #box:3
 ===

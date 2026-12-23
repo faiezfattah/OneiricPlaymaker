@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 5394383275994433269}
   - component: {fileID: 1273336909455045475}
   - component: {fileID: 1737776121903807668}
+  - component: {fileID: 8136867419445725984}
   m_Layer: 5
   m_Name: Text (TMP) (3)
   m_TagString: Untagged
@@ -212,6 +213,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8136867419445725984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1168761795528159101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b2612b47bd4e54aaa1d657374bf232, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Oneiric.Yarnball.DialogueBox
+  _textBox: {fileID: 1737776121903807668}
+  <Id>k__BackingField: 3
 --- !u!1 &1221570891635986123
 GameObject:
   m_ObjectHideFlags: 0
@@ -340,6 +355,7 @@ GameObject:
   - component: {fileID: 7368791766104274632}
   - component: {fileID: 8632555762882185987}
   - component: {fileID: 6434598662473004339}
+  - component: {fileID: 3551798467494068498}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -466,6 +482,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3551798467494068498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1384791155295275007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b2612b47bd4e54aaa1d657374bf232, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Oneiric.Yarnball.DialogueBox
+  _textBox: {fileID: 6434598662473004339}
+  <Id>k__BackingField: 0
 --- !u!1 &1801496148876080253
 GameObject:
   m_ObjectHideFlags: 0
@@ -516,6 +546,7 @@ GameObject:
   - component: {fileID: 8183988207678897990}
   - component: {fileID: 7593880533099822888}
   - component: {fileID: 3583815865719097716}
+  - component: {fileID: 7564390124004341779}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -642,6 +673,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7564390124004341779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3227159241155361458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b2612b47bd4e54aaa1d657374bf232, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Oneiric.Yarnball.DialogueBox
+  _textBox: {fileID: 3583815865719097716}
+  <Id>k__BackingField: 1
 --- !u!1 &4509477039887440892
 GameObject:
   m_ObjectHideFlags: 0
@@ -653,6 +698,7 @@ GameObject:
   - component: {fileID: 7964274868698033734}
   - component: {fileID: 8347287066230045281}
   - component: {fileID: 4380577061795448161}
+  - component: {fileID: 1063004634606213006}
   m_Layer: 5
   m_Name: Text (TMP) (2)
   m_TagString: Untagged
@@ -779,3 +825,17 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1063004634606213006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4509477039887440892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b2612b47bd4e54aaa1d657374bf232, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Oneiric.Yarnball.DialogueBox
+  _textBox: {fileID: 4380577061795448161}
+  <Id>k__BackingField: 2
