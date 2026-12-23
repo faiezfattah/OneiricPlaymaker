@@ -11,7 +11,7 @@ namespace Oneiric.Commons
         readonly string _prefix;
         readonly string _suffix;
         List<string> _loaded = new();
-        public Loader(string prefix, string suffix) {
+        public Loader(string prefix, string suffix = "") {
             _prefix = prefix;
             _suffix = suffix;
         }
@@ -35,7 +35,7 @@ namespace Oneiric.Commons
                 .WithCancellation(token);
         }
     }
-    public class PrefabLoader<T> {
+    public class PrefabLoader<T> where T : Component {
         Loader<GameObject> _loader;
         public PrefabLoader(string prefix) {
             _loader = new Loader<GameObject>(prefix, ".prefab");

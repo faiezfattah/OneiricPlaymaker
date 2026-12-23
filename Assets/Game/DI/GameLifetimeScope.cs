@@ -23,8 +23,10 @@ public class GameLifetimeScope : LifetimeScope {
         b.RegisterComponentInHierarchy<YarnballRunner>();
         b.RegisterComponentInNewPrefab<BackgroundManager>(_backgroundManager, Lifetime.Scoped)
             .UnderTransform(_canvas.transform);
+            
 
-        b.Register<BackgroundAssetProvider>(Lifetime.Scoped);
+        // b.Register<BackgroundAssetProvider>(Lifetime.Scoped);
+        // b.Register<LayoutAssetProvider>(Lifetime.Scoped);
 
         b.Register<MomentPlayer>(Lifetime.Scoped);
     }

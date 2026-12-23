@@ -10,6 +10,7 @@ using Alchemy.Inspector;
 using System.Text;
 using System.Linq;
 using System.Collections.Generic;
+using Oneiric.TheaterModule;
 
 #nullable enable
 
@@ -18,6 +19,7 @@ namespace Oneiric.Yarnball {
         public TransitionType? TransitionType;
         public string? Background;
         public float Duration;
+        public string? Layout;
     }
     public enum TransitionType {
         Immediate,
@@ -123,6 +125,7 @@ namespace Oneiric.Yarnball {
             var transitionType = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "transition");
             var background = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "background");
             var duration = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "duration");
+            var layout = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "layout");
 
             if (string.IsNullOrEmpty(background)) return;       // no need to transition if no background is specified
 
@@ -134,6 +137,7 @@ namespace Oneiric.Yarnball {
                 TransitionType = transitionTypeEnum,
                 Background = background,
                 Duration = duration != null ? float.Parse(duration) : 0.5f,
+                Layout = layout,
             };
 
             RunTransition(transitionInfo).Forget();
@@ -151,7 +155,10 @@ namespace Oneiric.Yarnball {
             _transitionCompletionSource = new();
 
             // run transition
-            await _bg.SetBackground(transitionInfo.Background);
+            await UniTask.WhenAll(
+                transitionInfo.Background != null ? _bg.SetBackground(transitionInfo.Background) : UniTask.CompletedTask
+            );
+            await UniTask.NextFrame();
             await UniTask.Delay(TimeSpan.FromSeconds(transitionInfo.Duration));
             Debug.Log($"Running transition: {transitionInfo.TransitionType} for {transitionInfo.Background}");
 
