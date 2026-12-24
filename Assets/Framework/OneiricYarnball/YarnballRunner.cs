@@ -28,6 +28,7 @@ namespace Oneiric.Yarnball {
         UniTaskCompletionSource? _transitionCompletionSource;
         public List<DialoguePresenterBase> DialoguePresenters = new();
         public List<DialogueBox> DialogueBoxes = new(); // new api use this in favor of DialoguePresenterBase later
+        public Layout CurrentLayout;
         [Inject] BackgroundManager _bg;
         [Inject] InterludeManager _interlude;
         // Conceptual flow for a headless UI evaluator
@@ -53,6 +54,7 @@ namespace Oneiric.Yarnball {
 
         public override async YarnTask RunLineAsync(LocalizedLine line, LineCancellationToken token) {
             if (_transitionCompletionSource != null) await _transitionCompletionSource.Task;
+            int boxId = -1;
 
             foreach (var s in line.Metadata) {
                 var split = s.Split(':');
@@ -63,11 +65,12 @@ namespace Oneiric.Yarnball {
 
                 switch (left) {
                     case "box":
-                        int value = int.Parse(right);
-                        await PresentBox(value, line, token);
+                        boxId = int.Parse(right);
+                        // await PresentBox(value, line, token);
                         break;
                 }
             }
+            await CurrentLayout.RunLineAsync(line, token, boxId);
 
             using (ListPool<YarnTask>.Get(out var tasks)) {
                 foreach (var presenter in DialoguePresenters)
@@ -76,6 +79,7 @@ namespace Oneiric.Yarnball {
                 await YarnTask.WhenAll(tasks);
             }
         }
+        // TODO: move to FixedLayout.cs
         async UniTask PresentBox(int value, LocalizedLine line, LineCancellationToken token)
         {
             foreach (var presenter in DialogueBoxes) {

@@ -1,8 +1,10 @@
 ﻿title: First
-background: first_layout.prefab
+background: transient.prefab
 ---
-Hello all #box:1
-<<jump First_2>>
+Hello all
+its me
+mario
+<<jump Bika>>
 ===
 title: First_2
 background: sunrise.jpg
@@ -11,10 +13,10 @@ transition: default
 now we are here!
 ===
 title: Bika
-background: first_layout.prefab
+background: fixed.prefab
 transition: default
 ---
-holding a quiet bouquet for the one his hearth awaits,                          #box:1
+holding a quiet bouquet for the one his heart awaits,                           #box:1
 caught in a sudden bloom of surprise when his eyes find him first.              #box:2
 blushing, knowing he likes him                                                  #box:3
 bika 2026                                                                       #box:4
@@ -34,7 +36,6 @@ Sat behind the window was a boy, sitting by himself. His legs trembling with eac
 
 title: CutsceneDialogue
 ---
-<<bg_set_prefab "prefab_demo">>
 Once again, he surprised himself. #box:0
 He isn't the brightest, yes. #box:1
 But he's kind, he's a good person to be around #box:2

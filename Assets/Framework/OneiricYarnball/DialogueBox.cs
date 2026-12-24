@@ -4,21 +4,31 @@ using VContainer;
 using Cysharp.Threading.Tasks;
 using System.Threading;
 using Yarn.Unity;
+using LitMotion;
+using LitMotion.Extensions;
 namespace Oneiric.Yarnball {
     public class DialogueBox : MonoBehaviour {
         [SerializeField] TextMeshProUGUI _textBox;
-        [field: SerializeField] public int Id { get; private set; }
-        [Inject] YarnballRunner _runner;
+        public float Speed = 0.1f;
+        [field: SerializeField, Min(1)] public int Id { get; private set; } = 1;
+        // [Inject] YarnballRunner _runner;
         void Awake() {
             _textBox.text = "";
-            _runner.DialogueBoxes.Add(this);
+            // _runner.DialogueBoxes.Add(this);
         }
-        void OnDestroy()
-        {
-            _runner.DialogueBoxes.Remove(this);
+        void OnDestroy() {
+            // _runner.DialogueBoxes.Remove(this);
         }
-        public async UniTask SetText(LocalizedLine line, CancellationToken cancellationToken) {
+        public UniTask SetText(LocalizedLine line, CancellationToken cancellationToken) {
+            _textBox.maxVisibleCharacters = 0;
             _textBox.text = line.Text.Text;
+
+            var length = line.Text.Text.Length;
+
+            return LMotion
+                .Create(0, length, length * Speed)
+                .BindToMaxVisibleCharacters(_textBox)
+                .ToUniTask(cancellationToken);
         }
     }
 }

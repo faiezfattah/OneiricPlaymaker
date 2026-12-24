@@ -7,10 +7,8 @@ using UnityEngine.UI;
 using VContainer;
 using VContainer.Unity;
 
-namespace Oneiric.Yarnball
-{
-    public class BackgroundManager : MonoBehaviour
-    {
+namespace Oneiric.Yarnball {
+    public class BackgroundManager : MonoBehaviour {
         [SerializeField] Image _image;
         Loader<Sprite> _spriteLoader = new("background/");
         Loader<GameObject> _prefabLoader = new("background/");
@@ -28,7 +26,7 @@ namespace Oneiric.Yarnball
             }
             else {
                 throw new NotImplementedException($"Unknown background type: {name}");
-                
+
             }
         }
         public void SetBackground(Sprite sprite) {
