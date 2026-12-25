@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 07082f339af014c4f856495f23e1d0dc
+guid: 909797b21d266bb48aec47fef4548620
 ScriptedImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -8,7 +8,7 @@ ScriptedImporter:
   assetBundleName: 
   assetBundleVariant: 
   script: {fileID: 11500000, guid: 053561912b1654d80a424bb0696a74ae, type: 3}
-  generateVariablesSourceFile: 0
+  generateVariablesSourceFile: 1
   variablesClassName: YarnVariables
   variablesClassNamespace: 
   variablesClassParent: Yarn.Unity.InMemoryVariableStorage

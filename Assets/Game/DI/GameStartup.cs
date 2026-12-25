@@ -8,10 +8,9 @@ using Oneiric.Yarnball;
 public class GameStartup : IAsyncStartable
 {
     [Inject] DialogueRunner _dialogueRunner;
-    [Inject] BackgroundManager _bg;
     [Inject] string _node;
 
     public async UniTask StartAsync(CancellationToken token = default) {
-        await _dialogueRunner.StartDialogue(_node);
+        _dialogueRunner.RunDialogue(_node).Forget();
     }
 }

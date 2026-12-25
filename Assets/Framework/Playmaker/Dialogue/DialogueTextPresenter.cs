@@ -31,7 +31,7 @@ namespace Oneiric.Playmaker.Dialogue {
             _dialogueText.maxVisibleCharacters = line.Text.Text.Length;
 
             await YarnTask
-                .WaitUntilCanceled(token.NextLineToken)
+                .WaitUntilCanceled(token.NextContentToken)
                 .SuppressCancellationThrow();
 
             // await LMotion.Create(Vector3.one, Vector3.zero, 0.25f)

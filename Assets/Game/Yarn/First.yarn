@@ -1,14 +1,30 @@
 ﻿title: First
 background: transient.prefab
 ---
-Hello all
-its me
-mario
-<<jump Bika>>
+<<declare $qte = 0>>
+
+<<declare $choice = "">>
+It was a damp evening. The bird chirps between the trees as its trembles in the cold.. Golden rays pierce through the window.
+Sat behind the window was a boy, sitting by himself. His legs trembling with each passerby. The server came,
+“welcome! What can I get you?”
+-> Can I get a cup of tea?
+-> I'll take the coffee black hold the sugar
+-> I'm waiting for my date
+
+<<set $qte = run_qte_s(5)>>
+<<detour Test_QTE>>
+===
+title: Test_QTE
+when: $qte < 3
+---
+ew you suck
+===
+title: Test_QTE
+when: $qte >= 3
+---
+congrats you succeed
 ===
 title: First_2
-background: sunrise.jpg
-transition: default
 ---
 now we are here!
 ===
@@ -26,12 +42,7 @@ background: sunrise
 transition: default
 duration: 1
 ---
-It was a damp evening. The bird chirps between the trees as its trembles in the cold.. Golden rays pierce through the window.
-Sat behind the window was a boy, sitting by himself. His legs trembling with each passerby. The server came,
-“welcome! What can I get you?”
--> Can I get a cup of tea?
--> I’ll take the coffee black hold the sugar
--> i’m waiting for my date
+
 ===
 
 title: CutsceneDialogue

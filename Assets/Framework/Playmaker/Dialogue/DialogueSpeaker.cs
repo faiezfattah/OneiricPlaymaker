@@ -57,7 +57,7 @@ namespace Oneiric.Playmaker.Dialogue {
             return _optionPresenter.RunOptionsAsync(dialogueOptions, cancellationToken.HurryUpToken);
         }
         
-        public override void OnNodeEnter(string nodeName) {
+        public override YarnTask OnNodeEnter(string nodeName, CancellationToken token = default(CancellationToken)) {
             dialogueRunner.Stop();
             
             var headers = dialogueRunner.Dialogue.GetHeaders(nodeName);
@@ -65,6 +65,8 @@ namespace Oneiric.Playmaker.Dialogue {
             var transition = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "transition");
 
             dialogueRunner.StartDialogue(nodeName);
+
+            return YarnTask.CompletedTask;
         }
     }
 }

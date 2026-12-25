@@ -147,7 +147,7 @@ PrefabInstance:
     - target: {fileID: 8309902628685535410, guid: 52571f68872914e24837210513edea1d, type: 3}
       propertyPath: yarnProject
       value: 
-      objectReference: {fileID: 7545569452688597077, guid: 07082f339af014c4f856495f23e1d0dc, type: 3}
+      objectReference: {fileID: 7545569452688597077, guid: 909797b21d266bb48aec47fef4548620, type: 3}
     - target: {fileID: 8309902628685535410, guid: 52571f68872914e24837210513edea1d, type: 3}
       propertyPath: dialoguePresenters.Array.size
       value: 1
@@ -238,6 +238,7 @@ MonoBehaviour:
   - {fileID: 3387290103125772970}
   - {fileID: 7584397565122346830}
   DialogueBoxes: []
+  CurrentLayout: {fileID: 0}
 --- !u!114 &7584397565122346830 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8020628925107869960, guid: 52571f68872914e24837210513edea1d, type: 3}

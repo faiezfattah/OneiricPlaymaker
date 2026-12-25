@@ -18,12 +18,17 @@ namespace Oneiric.Yarnball {
         [Inject] IObjectResolver _resolver;
         public void Start() {
             _runner.AddCommandHandler<string>("bg_set", _bg.SetBackground);
-            _runner.AddCommandHandler<string>("mmt_play", _mmtPlayer.RunSetAsync);
-        }       
+            // _runner.AddFunction<int>("test_int", TestInt);
+            // _runner.AddCommandHandler<string>("mmt_play", _mmtPlayer.RunSetAsync);
+        }
+        public int TestInt() {
+            return 23;
+        }
 
         public void Dispose() {
             _runner.RemoveCommandHandler("bg_set");
-            _runner.RemoveCommandHandler("mmt_play");
+            // _runner.RemoveFunction("test_int");
+            // _runner.RemoveCommandHandler("mmt_play");
         }
     }
 }

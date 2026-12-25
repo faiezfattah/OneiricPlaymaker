@@ -14,6 +14,10 @@ public class GameLifetimeScope : LifetimeScope {
     protected override void Configure(IContainerBuilder b) {
         b.RegisterInstance(_canvas);
 
+        var input = new InputSystem_Actions();
+        input.Enable();
+        b.RegisterInstance(input);
+
         b.RegisterEntryPoint<GameStartup>(Lifetime.Singleton)
             .WithParameter("First");
         b.RegisterEntryPoint<RegisterCommand>(Lifetime.Singleton);

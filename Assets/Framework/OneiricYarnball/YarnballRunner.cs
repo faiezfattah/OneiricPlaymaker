@@ -118,9 +118,9 @@ namespace Oneiric.Yarnball {
             }
         }
 
-        public override void OnNodeEnter(string nodeName) {
+        public override async YarnTask OnNodeEnter(string nodeName, CancellationToken token = default(CancellationToken)) {
             foreach (var presenter in DialoguePresenters)
-                presenter.OnNodeEnter(nodeName);
+                presenter.OnNodeEnter(nodeName);        // TODO: make them async....?
 
             var transition = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "transition");
             var background = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "background");
@@ -137,7 +137,7 @@ namespace Oneiric.Yarnball {
                 Layout = layout,
             };
 
-            RunTransition(transitionInfo).Forget();
+            await RunTransition(transitionInfo);
         }
 
         public async UniTask RunTransition(TransitionInfo transitionInfo) {
@@ -169,11 +169,11 @@ namespace Oneiric.Yarnball {
             _transitionCompletionSource = null;
         }
 
-        public override void OnNodeExit(string nodeName) {
+        public override YarnTask OnNodeExit(string nodeName, CancellationToken token = default(CancellationToken)) {
             foreach (var presenter in DialoguePresenters)
                 presenter.OnNodeExit(nodeName);
 
-            // free resources?
+            return YarnTask.CompletedTask;
         }
     }
 }

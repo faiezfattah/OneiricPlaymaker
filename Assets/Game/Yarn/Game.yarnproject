@@ -1,5 +1,5 @@
-﻿{
-  "projectFileVersion": 4,
+{
+  "projectFileVersion": 5,
   "sourceFiles": [
     "**/*.yarn"
   ],
@@ -9,6 +9,9 @@
   ],
   "localisation": {},
   "baseLanguage": "en",
+  "definitions": [
+    "${workspaceRoot}/ProjectSettings/Packages/dev.yarnspinner/**/*.ysls.json"
+  ],
   "compilerOptions": {
     "diagnosticsSeverity": {}
   }
