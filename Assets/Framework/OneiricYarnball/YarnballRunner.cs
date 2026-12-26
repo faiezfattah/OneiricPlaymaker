@@ -70,13 +70,8 @@ namespace Oneiric.Yarnball {
                 }
             }
             await CurrentLayout.RunLineAsync(line, token, boxId);
-
-            using (ListPool<YarnTask>.Get(out var tasks)) {
-                foreach (var presenter in DialoguePresenters)
-                    tasks.Add(presenter.RunLineAsync(line, token));
-
-                await YarnTask.WhenAll(tasks);
-            }
+            
+            await YarnTask.WaitUntilCanceled(token.NextContentToken).SuppressCancellationThrow();
         }
         // TODO: move to FixedLayout.cs
         async UniTask PresentBox(int value, LocalizedLine line, LineCancellationToken token)

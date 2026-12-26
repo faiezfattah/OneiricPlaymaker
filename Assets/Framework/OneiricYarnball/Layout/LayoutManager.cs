@@ -1,5 +1,3 @@
-using System;
-using System.IO;
 using Cysharp.Threading.Tasks;
 using Oneiric.Commons;
 using UnityEngine;
@@ -16,18 +14,13 @@ namespace Oneiric.Yarnball {
         public async UniTask SetLayout(string name) {          
             if (_currentName == name) return;
             _currentName = name;
+            if (_instance != null) UnityEngine.Object.Destroy(_instance.gameObject);
 
             var prefab = await _loader.Load(name);
-            SetLayout(prefab);
-        }
-        public void SetLayout(Layout prefab) {
+
             Debug.Log($"Setting layout to prefab {prefab.name}");
-            Cleanup();
             _instance = _resolver.Instantiate(prefab, _canvas.transform);
-            _instance.transform.localPosition = Vector3.zero;
-        }
-        void Cleanup() {
-            if (_instance != null) UnityEngine.Object.Destroy(_instance);
+            _instance.transform.localPosition = Vector3.zero;        
         }
     }
 }

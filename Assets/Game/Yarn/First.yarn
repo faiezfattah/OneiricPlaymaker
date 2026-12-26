@@ -3,6 +3,7 @@ background: white_grid.png
 layout: transient
 ---
 It was a damp evening. The bird chirps between the trees as its trembles in the cold.. Golden rays pierce through the window.
+<<jump Second>>
 Sat behind the window was a boy, sitting by himself. His legs trembling with each passerby. The server came,
 “Welcome! What can I get you?”
 
@@ -16,6 +17,16 @@ Sat behind the window was a boy, sitting by himself. His legs trembling with eac
 <<set $qte = get_qte_result()>>
 <<detour Test_QTE>>
 someone walks into the door
+===
+title: Second
+background: sunrise.jpg
+layout: docked
+---
+hello people
+its me mario
+-> something
+-> something else
+-> another else
 ===
 title: Test_QTE
 when: $qte == 5
