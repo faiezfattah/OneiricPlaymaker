@@ -2,13 +2,9 @@ using Yarn.Unity;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using System;
-using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.Pool;
 using VContainer;
-using Alchemy.Inspector;
-using System.Text;
-using System.Linq;
 using System.Collections.Generic;
 using Oneiric.TheaterModule;
 
@@ -32,21 +28,21 @@ namespace Oneiric.Yarnball {
         [Inject] BackgroundManager _bg;
         [Inject] InterludeManager _interlude;
         // Conceptual flow for a headless UI evaluator
-        public override async YarnTask OnDialogueStartedAsync() {
+        public override async YarnTask OnDialogueStartedAsync(CancellationToken token = default) {
             if (_transitionCompletionSource != null) await _transitionCompletionSource.Task;
 
             using (ListPool<YarnTask>.Get(out var tasks)) {
                 foreach (var presenter in DialoguePresenters)
-                    tasks.Add(presenter.OnDialogueStartedAsync());
+                    tasks.Add(presenter.OnDialogueStartedAsync(token));
 
                 await YarnTask.WhenAll(tasks);
             }
         }
 
-        public override async YarnTask OnDialogueCompleteAsync() {
+        public override async YarnTask OnDialogueCompleteAsync(CancellationToken token = default) {
             using (ListPool<YarnTask>.Get(out var tasks)) {
                 foreach (var presenter in DialoguePresenters)
-                    tasks.Add(presenter.OnDialogueCompleteAsync());
+                    tasks.Add(presenter.OnDialogueCompleteAsync(token));
 
                 await YarnTask.WhenAll(tasks);
             }
@@ -56,12 +52,14 @@ namespace Oneiric.Yarnball {
             if (_transitionCompletionSource != null) await _transitionCompletionSource.Task;
             int boxId = -1;
 
+            // TODO: metadata flexible parsing
             foreach (var s in line.Metadata) {
                 var split = s.Split(':');
                 string left = split[0];                             // guarantee?
                 string? right = split.Length > 1 ? split[1] : null; // not guaranteed
 
                 Debug.Log(left + ": " + right);
+                
 
                 switch (left) {
                     case "box":

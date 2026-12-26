@@ -1,8 +1,6 @@
 ﻿title: First
 background: transient.prefab
 ---
-<<declare $qte = 0>>
-
 It was a damp evening. The bird chirps between the trees as its trembles in the cold.. Golden rays pierce through the window.
 Sat behind the window was a boy, sitting by himself. His legs trembling with each passerby. The server came,
 “Welcome! What can I get you?”
@@ -65,12 +63,10 @@ caught in a sudden bloom of surprise when his eyes find him first.              
 blushing, knowing he likes him                                                  #box:3
 bika 2026                                                                       #box:4
 ===
-title: Second
-background: sunrise
-transition: default
-duration: 1
+title: Setup
 ---
-
+<<declare $msg_clear_layout = "layout::clear">>
+<<declare $qte = 0>>
 ===
 
 title: CutsceneDialogue

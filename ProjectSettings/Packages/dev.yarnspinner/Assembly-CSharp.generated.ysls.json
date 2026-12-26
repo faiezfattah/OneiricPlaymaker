@@ -1,7 +1,7 @@
 {
 "version":3,
 "commands":[
-{"yarnName":"bg_set","definitionName":"global::Oneiric.Yarnball.BackgroundManager.SetBackground","fileName":"OneiricPlaymaker\\Assets\\Framework\\OneiricYarnball\\BackgroundManager.cs","language":"csharp","async":true,"containsErrors":false,"location":{"start":{"line":16,"character":29},"end":{"line":16,"character":42}},"parameters":[{"name":"target","type":"instance","subtype":"BackgroundManager","isParamsArray":false},{"name":"name","isParamsArray":false,"type":"string"}]},
+{"yarnName":"bg_set","definitionName":"global::Oneiric.Yarnball.BackgroundManager.SetBackground","fileName":"OneiricPlaymaker\\Assets\\Framework\\OneiricYarnball\\BackgroundManager.cs","language":"csharp","async":true,"containsErrors":false,"location":{"start":{"line":17,"character":29},"end":{"line":17,"character":42}},"parameters":[{"name":"target","type":"instance","subtype":"BackgroundManager","isParamsArray":false},{"name":"name","isParamsArray":false,"type":"string"}]},
 {"yarnName":"qte_c","definitionName":"global::Game.QTE.QTELayout.QTE_Command","fileName":"OneiricPlaymaker\\Assets\\Game\\QTE\\QTELayout.cs","language":"csharp","async":true,"containsErrors":false,"location":{"start":{"line":29,"character":37},"end":{"line":29,"character":48}},"parameters":[{"name":"stepCount","isParamsArray":false,"type":"number"}]}
 ],
 "functions":[

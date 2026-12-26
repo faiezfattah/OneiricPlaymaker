@@ -14,7 +14,11 @@ namespace Oneiric.Yarnball {
         Loader<GameObject> _prefabLoader = new("background/");
         GameObject _instance;
         [Inject] IObjectResolver _resolver;
+        string _currentName;
         public async UniTask SetBackground(string name) {
+            if (_currentName == name) return;
+            _currentName = name;
+            
             Debug.Log($"Setting background to {name}");
             if (name.EndsWith(".prefab")) {
                 var prefab = await _prefabLoader.Load(name);
@@ -26,7 +30,6 @@ namespace Oneiric.Yarnball {
             }
             else {
                 throw new NotImplementedException($"Unknown background type: {name}");
-
             }
         }
         public void SetBackground(Sprite sprite) {
