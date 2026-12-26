@@ -17,9 +17,10 @@ namespace Oneiric.Yarnball {
         public DialogueBox GetBox(int boxId) {
             return Array.Find(Entry, e => e.BoxId == boxId).DialogueBox;
         }
-        public override async UniTask RunOptionsAsync(DialogueOption[] dialogueOptions, LineCancellationToken cancellationToken, int boxId) {
+        public override async UniTask<DialogueOption?> RunOptionsAsync(DialogueOption[] dialogueOptions, LineCancellationToken cancellationToken, int boxId) {
             // var optionBox = Instantiate(OptionBoxPrefab, transform);
             // await optionBox.RunOptionsAsync(dialogueOptions, cancellationToken);
+            return null;
         }
         
         [Serializable]

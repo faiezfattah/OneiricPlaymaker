@@ -151,5 +151,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Oneiric.Yarnball.DialogueBox
   _textBox: {fileID: 5026769629111032466}
-  Speed: 0.1
+  Speed: 0.01
   <Id>k__BackingField: 1

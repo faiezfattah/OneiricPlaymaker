@@ -3,30 +3,58 @@ background: transient.prefab
 ---
 <<declare $qte = 0>>
 
-<<declare $choice = "">>
 It was a damp evening. The bird chirps between the trees as its trembles in the cold.. Golden rays pierce through the window.
 Sat behind the window was a boy, sitting by himself. His legs trembling with each passerby. The server came,
-“welcome! What can I get you?”
--> Can I get a cup of tea?
+“Welcome! What can I get you?”
+
+-> Can I get a cup of tea? 
+    <<set $tea to true>>
 -> I'll take the coffee black hold the sugar
+    <<set $coffee to true>>
 -> I'm waiting for my date
 
-<<set $qte = run_qte_s(5)>>
+<<qte_c 5>>
+<<set $qte = get_qte_result()>>
 <<detour Test_QTE>>
+someone walks into the door
 ===
 title: Test_QTE
-when: $qte < 3
+when: $qte == 5
+when: $tea
 ---
-ew you suck
+"Can I get a cup of tea?" shyly, he said.
+"Today we only have the house blend. It is a mix of passion fruit and earl gray. It really good, it'll be out in a second yeah?"
 ===
 title: Test_QTE
-when: $qte >= 3
+when: $qte != 5
+when: $tea
 ---
-congrats you succeed
+He panics, his heart racing, with little confidence he said, "Um... tea pls"
+The waiter cuckles, "Today we have the house blend. Its passion fruit and earl gray. I'll bring it out for you in a second yeah"
 ===
-title: First_2
+title: Test_QTE
+when: $qte == 5
+when: $coffee
 ---
-now we are here!
+"Coffee, with sugar and cream please"
+"I'll be right back for your order"
+===
+title: Test_QTE
+when: $qte != 5
+when: $coffee
+---
+"Coffee please" he said.
+"Any cream or sugar?" he waiter ask
+-> add sugar
+-> add cream
+-> add both
+"I'll be right back for your order"
+===
+title: Test_QTE
+when: always
+---
+"No i'm waiting for someone."
+"Alrighty then. I'll be back later."
 ===
 title: Bika
 background: fixed.prefab

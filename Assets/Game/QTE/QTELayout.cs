@@ -12,6 +12,7 @@ namespace Game.QTE {
     public class QTELayout : MonoBehaviour {
         [Inject] DialogueRunner _runner;
         [Inject] InputSystem_Actions _input;
+        public RectTransform Root;
         public RectTransform ContainerPrefab;
         public Image ArrowUpPrefab;
         int _previousSuccessCount;
@@ -42,7 +43,7 @@ namespace Game.QTE {
         }
         public async YarnTask<int> Internal_RunQTE(int stepCount) {
             Debug.Log($"Running QTE with {stepCount} steps");
-            var container = Instantiate(ContainerPrefab, transform);
+            var container = Instantiate(ContainerPrefab, Root);
             var steps = new ArrowDirection[stepCount];
             var images = new Image[stepCount];
 
@@ -77,6 +78,7 @@ namespace Game.QTE {
                     .WithLoops(2, LoopType.Yoyo)
                     .WithEase(Ease.OutCubic)
                     .BindToLocalScale(img.rectTransform)
+                    .AddTo(img)
                     .ToUniTask().Forget();
                 img.CrossFadeAlpha(0.5f, 0.2f, true);
             }

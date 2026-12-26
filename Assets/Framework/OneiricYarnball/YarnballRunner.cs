@@ -96,19 +96,9 @@ namespace Oneiric.Yarnball {
         public override async YarnTask<DialogueOption?> RunOptionsAsync(DialogueOption[] dialogueOptions, LineCancellationToken cancellationToken) {
             if (_transitionCompletionSource != null) await _transitionCompletionSource.Task;
 
-            using (ListPool<YarnTask<DialogueOption?>>.Get(out var tasks)) {
-
-                foreach (var presenter in DialoguePresenters)
-                    tasks.Add(presenter.RunOptionsAsync(dialogueOptions, cancellationToken));
-
-                if (tasks.Count == 0) return null;
-
-                var completionSource = new UniTaskCompletionSource<DialogueOption?>();
-                foreach (var task in tasks)
-                    AwaitOption(task, completionSource).Forget();
-
-                return await completionSource.Task;
-            }
+            var pick = await CurrentLayout.RunOptionsAsync(dialogueOptions, cancellationToken, 0);
+            
+            return pick;
         }
         private static async UniTask AwaitOption(YarnTask<DialogueOption?> task, UniTaskCompletionSource<DialogueOption?> completionSource) {
             try {

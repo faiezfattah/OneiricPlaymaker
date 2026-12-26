@@ -8,10 +8,22 @@ public partial class YarnVariables : Yarn.Unity.InMemoryVariableStorage, Yarn.Un
         set => this.SetValue<float>("$qte", value);
     }
 
-    // Accessor for String $choice
-    public string Choice {
-        get => this.GetValueOrDefault<string>("$choice");
-        set => this.SetValue<string>("$choice", value);
+    // Accessor for Bool $tea
+    /// <summary>
+    /// Implicitly declared in C:\Users\VICTUS\Documents\GitHub\OneiricPlaymaker\Assets\Game\Yarn\First.yarn, node First
+    /// </summary>
+    public bool Tea {
+        get => this.GetValueOrDefault<bool>("$tea");
+        set => this.SetValue<bool>("$tea", value);
+    }
+
+    // Accessor for Bool $coffee
+    /// <summary>
+    /// Implicitly declared in C:\Users\VICTUS\Documents\GitHub\OneiricPlaymaker\Assets\Game\Yarn\First.yarn, node First
+    /// </summary>
+    public bool Coffee {
+        get => this.GetValueOrDefault<bool>("$coffee");
+        set => this.SetValue<bool>("$coffee", value);
     }
 
 }

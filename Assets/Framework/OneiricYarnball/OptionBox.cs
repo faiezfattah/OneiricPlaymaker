@@ -6,21 +6,31 @@ using Yarn.Unity;
 namespace Oneiric.Yarnball {
     public class OptionBox : MonoBehaviour {
         public OptionButton TextBoxPrefab;
-        List<OptionButton> _textBoxes = new();
+        List<OptionButton> _optionButtons = new();
         #nullable enable
         public async YarnTask<DialogueOption?> RunOptionsAsync(DialogueOption[] dialogueOptions, LineCancellationToken cancellationToken) {
-            _textBoxes.Clear();
+            _optionButtons.Clear();
 
             var completionSource = new UniTaskCompletionSource<DialogueOption?>();
-            
+
             foreach (var option in dialogueOptions) {
                 var textBox = Instantiate(TextBoxPrefab, transform)
                     .SetText(option.Line.Text.Text)
                     .SetCallback(() => completionSource.TrySetResult(option));
-                _textBoxes.Add(textBox);
+                _optionButtons.Add(textBox);
             }
-            
-            return await completionSource.Task;
+            var tasks = _optionButtons.Select(button => button.AwaitPress());
+            var index = await UniTask.WhenAny(tasks);
+
+            var pick = dialogueOptions[index];
+            Debug.Log($"OptionBox: {pick.Line.Text.Text}");
+
+            for (var i = 0; i < _optionButtons.Count; i++) {
+                if (i == index) continue;
+                Destroy(_optionButtons[i].gameObject);
+            }
+
+            return pick;
         }
     }
 }
