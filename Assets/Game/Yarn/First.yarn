@@ -1,5 +1,6 @@
 ﻿title: First
-background: transient.prefab
+background: white_grid.png
+layout: transient
 ---
 It was a damp evening. The bird chirps between the trees as its trembles in the cold.. Golden rays pierce through the window.
 Sat behind the window was a boy, sitting by himself. His legs trembling with each passerby. The server came,

@@ -27,6 +27,7 @@ namespace Oneiric.Yarnball {
         public Layout CurrentLayout;
         [Inject] BackgroundManager _bg;
         [Inject] InterludeManager _interlude;
+        [Inject] LayoutManager _layout;
         // Conceptual flow for a headless UI evaluator
         public override async YarnTask OnDialogueStartedAsync(CancellationToken token = default) {
             if (_transitionCompletionSource != null) await _transitionCompletionSource.Task;
@@ -108,7 +109,7 @@ namespace Oneiric.Yarnball {
 
         public override async YarnTask OnNodeEnter(string nodeName, CancellationToken token = default(CancellationToken)) {
             foreach (var presenter in DialoguePresenters)
-                presenter.OnNodeEnter(nodeName);        // TODO: make them async....?
+                presenter.OnNodeEnter(nodeName, token).Forget();        // TODO: make them async....?
 
             var transition = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "transition");
             var background = dialogueRunner.Dialogue.GetHeaderValue(nodeName, "background");
@@ -144,10 +145,15 @@ namespace Oneiric.Yarnball {
                 await _interlude.Begin(transitionInfo.Transition);    // TODO: make interlude accept duration
             }
 
+            var tasks = new UniTask[2];
             if (transitionInfo.Background != null) {
-                await _bg.SetBackground(transitionInfo.Background);
+                tasks[0] = _bg.SetBackground(transitionInfo.Background);
             }
-            
+            if (transitionInfo.Layout != null) {
+                tasks[1] = _layout.SetLayout(transitionInfo.Layout);
+            }
+            await UniTask.WhenAll(tasks);            
+
             await _interlude.End();
             
             await UniTask.NextFrame();
