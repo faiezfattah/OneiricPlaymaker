@@ -2,6 +2,9 @@
 "version":3,
 "commands":[
 {"yarnName":"bg_set","definitionName":"global::Oneiric.Yarnball.BackgroundManager.SetBackground","fileName":"OneiricPlaymaker\\Assets\\Framework\\OneiricYarnball\\BackgroundManager.cs","language":"csharp","async":true,"containsErrors":false,"location":{"start":{"line":15,"character":29},"end":{"line":15,"character":42}},"parameters":[{"name":"target","type":"instance","subtype":"BackgroundManager","isParamsArray":false},{"name":"name","isParamsArray":false,"type":"string"}]},
+{"yarnName":"deco_activate","definitionName":"lambda expression","fileName":"OneiricPlaymaker\\Assets\\Framework\\OneiricYarnball\\DecorationManager.cs","language":"csharp","async":false,"containsErrors":false,"errorCodes":["YS1021"],"location":{"start":{"line":19,"character":63},"end":{"line":19,"character":91}},"parameters":[{"name":"args","isParamsArray":false,"type":"string"}]},
+{"yarnName":"deco_add","definitionName":"lambda expression","fileName":"OneiricPlaymaker\\Assets\\Framework\\OneiricYarnball\\DecorationManager.cs","language":"csharp","async":true,"containsErrors":false,"errorCodes":["YS1021"],"location":{"start":{"line":17,"character":58},"end":{"line":17,"character":81}},"parameters":[{"name":"args","isParamsArray":false,"type":"string"}]},
+{"yarnName":"deco_clear","definitionName":"lambda expression","fileName":"OneiricPlaymaker\\Assets\\Framework\\OneiricYarnball\\DecorationManager.cs","language":"csharp","async":false,"containsErrors":false,"errorCodes":["YS1021"],"location":{"start":{"line":18,"character":52},"end":{"line":18,"character":76}},"parameters":[]},
 {"yarnName":"qte_c","definitionName":"global::Game.QTE.QTELayout.QTE_Command","fileName":"OneiricPlaymaker\\Assets\\Game\\QTE\\QTELayout.cs","language":"csharp","async":true,"containsErrors":false,"location":{"start":{"line":29,"character":37},"end":{"line":29,"character":48}},"parameters":[{"name":"stepCount","isParamsArray":false,"type":"number"}]}
 ],
 "functions":[

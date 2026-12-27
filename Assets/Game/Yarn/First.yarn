@@ -1,10 +1,13 @@
 ﻿title: First
 background: white_grid.png
-layout: transient
+layout: transient_left
 ---
+<<deco_add deco_First>>
+
 It was a damp evening. The bird chirps between the trees as its trembles in the cold.. Golden rays pierce through the window.
-<<jump Second>>
 Sat behind the window was a boy, sitting by himself. His legs trembling with each passerby. The server came,
+<<deco_activate deco_First>>
+
 “Welcome! What can I get you?”
 
 -> Can I get a cup of tea? 
@@ -15,7 +18,7 @@ Sat behind the window was a boy, sitting by himself. His legs trembling with eac
 
 <<qte_c 5>>
 <<set $qte = get_qte_result()>>
-<<detour Test_QTE>>
+<<detour Waiter>>
 someone walks into the door
 ===
 title: Second
@@ -28,28 +31,28 @@ its me mario
 -> something else
 -> another else
 ===
-title: Test_QTE
+title: Waiter
 when: $qte == 5
 when: $tea
 ---
 "Can I get a cup of tea?" shyly, he said.
 "Today we only have the house blend. It is a mix of passion fruit and earl gray. It really good, it'll be out in a second yeah?"
 ===
-title: Test_QTE
+title: Waiter
 when: $qte != 5
 when: $tea
 ---
 He panics, his heart racing, with little confidence he said, "Um... tea pls"
 The waiter cuckles, "Today we have the house blend. Its passion fruit and earl gray. I'll bring it out for you in a second yeah"
 ===
-title: Test_QTE
+title: Waiter
 when: $qte == 5
 when: $coffee
 ---
 "Coffee, with sugar and cream please"
 "I'll be right back for your order"
 ===
-title: Test_QTE
+title: Waiter
 when: $qte != 5
 when: $coffee
 ---
@@ -60,31 +63,14 @@ when: $coffee
 -> add both
 "I'll be right back for your order"
 ===
-title: Test_QTE
+title: Waiter
 when: always
 ---
 "No i'm waiting for someone."
 "Alrighty then. I'll be back later."
 ===
-title: Bika
-background: fixed.prefab
-transition: default
----
-holding a quiet bouquet for the one his heart awaits,                           #box:1
-caught in a sudden bloom of surprise when his eyes find him first.              #box:2
-blushing, knowing he likes him                                                  #box:3
-bika 2026                                                                       #box:4
-===
 title: Setup
 ---
 <<declare $msg_clear_layout = "layout::clear">>
 <<declare $qte = 0>>
-===
-
-title: CutsceneDialogue
----
-Once again, he surprised himself. #box:0
-He isn't the brightest, yes. #box:1
-But he's kind, he's a good person to be around #box:2
-- Bika #box:3
 ===

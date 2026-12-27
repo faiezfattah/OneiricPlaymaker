@@ -28,6 +28,7 @@ public class GameLifetimeScope : LifetimeScope {
         b.RegisterComponentInHierarchy<YarnballRunner>();
         b.RegisterComponentInNewPrefab<BackgroundManager>(_backgroundManager, Lifetime.Scoped).UnderTransform(_canvas.transform);
         b.Register<LayoutManager>(Lifetime.Scoped);
+        b.RegisterEntryPoint<DecorationManager>(Lifetime.Scoped);
 
         b.RegisterComponentInHierarchy<InterludeManager>();
 
