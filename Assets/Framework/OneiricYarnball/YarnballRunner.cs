@@ -19,7 +19,6 @@ namespace Oneiric.Yarnball {
     }
     public class YarnballRunner : DialoguePresenterBase {
         public DialogueRunner dialogueRunner;
-
         CancellationTokenSource? _transitionCTS;
         UniTaskCompletionSource? _transitionCompletionSource;
         public List<DialoguePresenterBase> DialoguePresenters = new();

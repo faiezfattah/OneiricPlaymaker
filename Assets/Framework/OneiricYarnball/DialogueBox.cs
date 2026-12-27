@@ -27,8 +27,11 @@ namespace Oneiric.Yarnball {
 
             return LMotion
                 .Create(0, length, length * Speed)
+                .WithOnCancel(() => _textBox.maxVisibleCharacters = length)
+                .WithOnComplete(() => _textBox.maxVisibleCharacters = length)
                 .BindToMaxVisibleCharacters(_textBox)
-                .ToUniTask(cancellationToken);
+                .ToUniTask(cancellationToken)
+                .SuppressCancellationThrow();
         }
     }
 }
